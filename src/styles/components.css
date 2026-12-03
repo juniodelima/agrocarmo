@@ -385,8 +385,9 @@
 .ftr__hr { font-size: 0.88rem; color: var(--text-faint); }
 .ftr__bottom { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding: 24px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--text-faint); position: relative; z-index: 2; }
 .ftr__bottom p { margin: 0; }
-.ftr__dev { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-faint); transition: border-color 0.3s, color 0.3s; }
-.ftr__dev img { width: 24px; height: 24px; border-radius: 50%; }
+.ftr__dev { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-faint); transition: border-color 0.3s, color 0.3s; }
+.ftr__dev img { width: auto; height: 20px; opacity: 0.92; transition: opacity 0.3s; }
+.ftr__dev:hover img { opacity: 1; }
 .ftr__dev strong { color: var(--text); font-weight: 800; letter-spacing: 0.02em; }
 .ftr__dev:hover { border-color: #8b5cf6; color: var(--text-dim); }
 .ftr__safe { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; color: var(--text-faint); font-size: 0.78rem; min-height: 32px; }
