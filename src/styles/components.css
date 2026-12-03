@@ -716,3 +716,4 @@
   .testi__card blockquote { font-size: 1.12rem; }
   .testi__more { margin-top: 22px; }
 }
+@media (max-width: 600px) { .ftr__dev { order: -1; margin-bottom: 6px; } }

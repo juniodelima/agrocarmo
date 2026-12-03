@@ -351,7 +351,7 @@ $$<HTMLVideoElement>("video[data-autoplay]").forEach((v) => {
 
 /* ---------- 13. Data de hoje no rodapé ---------- */
 $$("[data-today]").forEach((el) => {
-  el.textContent = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" });
+  el.textContent = new Date().toLocaleDateString("pt-BR", { year: "numeric", timeZone: "America/Sao_Paulo" });
 });
 
 /* ---------- 14. Popup de saída ---------- */
