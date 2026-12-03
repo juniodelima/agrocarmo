@@ -453,6 +453,23 @@ $$("[data-today]").forEach((el) => {
     track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
     mq.addEventListener("change", update);
     if (always) window.addEventListener("resize", update, { passive: true });
+    // carrossel automático (lento, pausa quando a pessoa interage ou sai da tela)
+    const autoMs = Number(track.dataset.swipeAuto || 0);
+    if (autoMs && !reduce) {
+      let visible = false, pausedUntil = 0, hover = false;
+      const pause = () => { pausedUntil = Date.now() + 9000; };
+      ["touchstart", "pointerdown", "wheel", "keydown"].forEach((ev) => track.addEventListener(ev, pause, { passive: true }));
+      track.parentElement?.querySelectorAll("[data-swipe-prev],[data-swipe-next],[data-swipe-dots]").forEach((el) => el.addEventListener("click", pause));
+      track.addEventListener("mouseenter", () => { hover = true; });
+      track.addEventListener("mouseleave", () => { hover = false; });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(track);
+      setInterval(() => {
+        if (!visible || hover || document.hidden || Date.now() < pausedUntil) return;
+        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+        if (atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
+        else step(1);
+      }, autoMs);
+    }
     update();
   });
 })();

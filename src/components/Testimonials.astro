@@ -24,7 +24,7 @@ const initials = (n: string) => n.split(" ").slice(0, 2).map((p) => p[0]).join("
       <h2 class="split" data-split>Quem vem, <em class="serif-i gold-text">volta e indica</em></h2>
       <p class="lead reveal" style="--d:.2s">O que os clientes da AgroCarmo escreveram no nosso perfil do Google.</p>
     </div>
-    <div class="testi__grid" data-swipe="all">
+    <div class="testi__grid" data-swipe="all" data-swipe-auto="5000">
       {reviews.map((r, i) => (
         <figure class="testi__card card reveal" style={`--d:${(i % 3) * 0.08}s`}>
           <div class="testi__stars" role="img" aria-label="5 de 5 estrelas">{[0, 1, 2, 3, 4].map(() => <Icon name="star" class="ico star" />)}</div>
