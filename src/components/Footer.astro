@@ -46,6 +46,7 @@ const safe = `https://transparencyreport.google.com/safe-browsing/search?url=${e
         <p><a class="ftr__tel" href={`tel:+${SITE.whatsapp}`}>{SITE.telefoneExibicao}</a></p>
         <p><a class="ftr__tel" href={SITE.instagramUrl} target="_blank" rel="noopener">@{SITE.instagram}</a></p>
         {SITE.horarios.map((h) => <p class="ftr__hr">{h.dias}: {h.abre.replace(":00", "h")} às {h.fecha.replace(":00", "h")}</p>)}
+        <p class="ftr__hr">{SITE.fechado}</p>
       </address>
     </div>
   </div>

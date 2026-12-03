@@ -13,7 +13,7 @@ const H = heading;
       <p class="lead reveal" style="--d:.2s">Estamos na EQNP 11/7, em Ceilândia Norte, com acesso fácil para quem vem de toda Ceilândia, P Norte, Setor O e Taguatinga.</p>
       <ul class="loc__list">
         <li class="reveal"><span class="ico-badge"><Icon name="pin" /></span><div><strong>Endereço</strong><span>{enderecoCompleto}</span></div></li>
-        <li class="reveal" style="--d:.06s"><span class="ico-badge"><Icon name="clock" /></span><div><strong>Horário <span class="open-pill" data-open-status data-hours={JSON.stringify(SITE.horarios)}></span></strong>{SITE.horarios.map((h) => <span>{h.dias}: {h.abre.replace(":00", "h")} às {h.fecha.replace(":00", "h")}</span>)}</div></li>
+        <li class="reveal" style="--d:.06s"><span class="ico-badge"><Icon name="clock" /></span><div><strong>Horário <span class="open-pill" data-open-status data-hours={JSON.stringify(SITE.horarios)}></span></strong>{SITE.horarios.map((h) => <span>{h.dias}: {h.abre.replace(":00", "h")} às {h.fecha.replace(":00", "h")}</span>)}<span>{SITE.fechado}</span></div></li>
         <li class="reveal" style="--d:.12s"><span class="ico-badge"><Icon name="whatsapp" /></span><div><strong>WhatsApp e telefone</strong><a href={waLink()} target="_blank" rel="noopener">{SITE.telefoneExibicao}</a></div></li>
         <li class="reveal" style="--d:.18s"><span class="ico-badge"><Icon name="instagram" /></span><div><strong>Instagram</strong><a href={SITE.instagramUrl} target="_blank" rel="noopener">@{SITE.instagram}</a></div></li>
       </ul>

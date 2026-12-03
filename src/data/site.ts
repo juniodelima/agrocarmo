@@ -30,11 +30,11 @@ export const SITE = {
   mapsLink: "https://maps.app.goo.gl/SUywy7UQYpmY4ADa6",
   mapsEmbed:
     "https://www.google.com/maps?q=Agro+Carmo+Agropecu%C3%A1ria+e+Petshop,+EQNP+11/7,+Ceil%C3%A2ndia,+Bras%C3%ADlia+-+DF&z=17&output=embed",
-  // CONFIRMAR: horário real de funcionamento (aparece no site e no Google)
+  // Horário confirmado pelo dono: seg a sáb 8h às 20h, domingo fechado
   horarios: [
-    { dias: "Segunda a sábado", abre: "08:00", fecha: "19:00", schema: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
-    { dias: "Domingo", abre: "08:00", fecha: "12:00", schema: ["Sunday"] },
+    { dias: "Segunda a sábado", abre: "08:00", fecha: "20:00", schema: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
   ],
+  fechado: "Domingo: fechado",
   areaAtendida: ["Ceilândia Norte", "Ceilândia Centro", "Ceilândia Sul", "P Norte", "P Sul", "Setor O", "Expansão do Setor O", "Taguatinga"],
 };
 

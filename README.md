@@ -46,7 +46,7 @@ python -I scripts/processar_imagens.py "C:/caminho/das/fotos"
 
 ## Pendências (confirmar com a AgroCarmo)
 - [ ] **Domínio definitivo** (usado `agrocarmo.com.br` como provisório)
-- [ ] **Horário de funcionamento real** (está provisório: seg a sáb 8h às 19h, dom 8h às 12h). Aparece no site, no "Aberto agora" e no Google
+- [x] Horário confirmado: segunda a sábado 8h às 20h, domingo fechado
 - [ ] **Formas de pagamento** (FAQ e schema dizem Pix, dinheiro, débito e crédito)
 - [ ] **E-mail** de contato (opcional; vazio não aparece)
 - [ ] Lista de **marcas e produtos da agropecuária** (rações de criação disponíveis, se vende para cavalos/bois etc.)
