@@ -16,7 +16,7 @@ const cards = [
       <p class="lead reveal" style="--d:.2s">Toque nos cards para revelar a resposta. Será que você acerta todas?</p>
       <p class="myths__count reveal" style="--d:.3s" aria-live="polite"><span data-myth-count>0</span> de {cards.length} revelados</p>
     </div>
-    <div class="myths__grid" data-myths>
+    <div class="myths__grid" data-myths data-swipe>
       {cards.map((c, i) => (
         <button class="myth reveal" style={`--d:${(i % 3) * 0.08}s`} aria-pressed="false" data-myth>
           <span class="myth__inner">
@@ -33,5 +33,6 @@ const cards = [
         </button>
       ))}
     </div>
+    <div class="swipe-dots swipe-dots--light" data-swipe-dots aria-hidden="true"></div>
   </div>
 </section>

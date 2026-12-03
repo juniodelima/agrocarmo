@@ -50,7 +50,7 @@ const difs = [
     </svg>
     <div class="container hero__in">
       <div class="hero__txt">
-        <p class="eyebrow hero__eyebrow">Agropecuária e Pet Shop · Ceilândia-DF</p>
+        <p class="eyebrow hero__eyebrow">Pet Shop e Agro · Ceilândia Norte</p>
         <h1 class="split hero__title" data-split data-split-now>
           Pet shop e agropecuária em Ceilândia para <em class="serif-i gold-text">cães, gatos, peixes e papagaios</em>
         </h1>
@@ -110,7 +110,7 @@ const difs = [
         <h2 class="split" data-split>Tudo para os seus bichos, <em class="serif-i gold-text">do sofá ao pasto</em></h2>
         <p class="lead reveal" style="--d:.2s">Do banho cheiroso ao aquário e à semente do papagaio: cinco frentes de cuidado num endereço só, aqui em Ceilândia Norte.</p>
       </div>
-      <div class="bento">
+      <div class="bento" data-swipe>
         {SERVICOS.map((s, i) => (
           <a href={s.href} class={`svc svc--${i} ${s.imagem ? "" : "svc--noimg"} spot reveal`} style={`--d:${i * 0.08}s`}>
             {s.imagem ? <div class="svc__img"><Img name={s.imagem} alt={s.alt} sizes={i === 0 ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 900px) 100vw, 40vw"} /></div> : <div class="svc__art" aria-hidden="true"><Icon name={s.icone} /></div>}
@@ -123,6 +123,7 @@ const difs = [
           </a>
         ))}
       </div>
+      <div class="swipe-dots" data-swipe-dots aria-hidden="true"></div>
     </div>
   </section>
 
@@ -235,9 +236,10 @@ const difs = [
         </div>
         <a href="/blog/" class="link-arrow reveal">Ver todos os artigos <Icon name="arrow" /></a>
       </div>
-      <div class="grid-3">
+      <div class="grid-3 swipe-blog" data-swipe>
         {posts.map((p, i) => <BlogCard post={p} i={i} />)}
       </div>
+      <div class="swipe-dots" data-swipe-dots aria-hidden="true"></div>
     </div>
   </section>
 

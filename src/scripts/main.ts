@@ -407,3 +407,39 @@ $$("[data-today]").forEach((el) => {
     }
   });
 })();
+
+/* ---------- 16. Carrosséis de arrastar no celular (serviços, mitos, blog) ---------- */
+(function swipers() {
+  const mq = window.matchMedia("(max-width: 720px)");
+  $$("[data-swipe]").forEach((track) => {
+    const dotsBox = track.parentElement?.querySelector<HTMLElement>("[data-swipe-dots]");
+    const items = Array.from(track.children) as HTMLElement[];
+    if (!dotsBox || items.length < 2) return;
+    const dots = items.map((_, k) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.tabIndex = -1;
+      d.addEventListener("click", () => {
+        const it = items[k];
+        track.scrollTo({ left: it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      });
+      dotsBox.appendChild(d);
+      return d;
+    });
+    const update = () => {
+      if (!mq.matches) return;
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      items.forEach((it, k) => {
+        const c = it.offsetLeft + it.offsetWidth / 2;
+        const dd = Math.abs(c - mid);
+        if (dd < dist) { dist = dd; best = k; }
+      });
+      dots.forEach((d, k) => d.classList.toggle("on", k === best));
+    };
+    let raf = 0;
+    track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    mq.addEventListener("change", update);
+    update();
+  });
+})();
