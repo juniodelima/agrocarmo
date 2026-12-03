@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../data/site";
+// Avaliações reais do perfil da AgroCarmo no Google (copiadas pelo dono, dez/2026).
+// Não inventar nem editar o sentido: só acrescentar novas avaliações reais.
+const reviews = [
+  { n: "Karen Rocha", t: "Melhor atendimento e preço que vi. Encontramos de tudo. Super indico." },
+  { n: "Cássio Pereira", t: "Lugar ótimo. Excelente atendimento e bom preço." },
+  { n: "Lucas Vieira", t: "Simplesmente ótimo, com preços top e atendimento melhor ainda." },
+  { n: "Cleyton Lopes", t: "Excelente atendimento e produtos de qualidade." },
+  { n: "Cláudio Roberto", t: "Lugar maravilhoso. Você encontra tudo lá e por um ótimo preço. Atendimento 5 estrelas. Super recomendo." },
+  { n: "Daniel Andrade", t: "Top, muito bom, parabéns pelo atendimento." },
+  { n: "Jennifer Paiva", t: "Ótimo atendimento, melhor preço de Ceilândia." },
+  { n: "Fatima", t: "Experiência maravilhosa, uma recepção top, atendimento maravilhoso." },
+  { n: "Nayra Sofia", t: "Excelente no atendimento, uma loja completa. 💕" },
+  { n: "Fernando Clemente", t: "A melhor da região.", guide: true },
+];
+const initials = (n: string) => n.split(" ").slice(0, 2).map((p) => p[0]).join("");
+---
+<section class="section testi" id="avaliacoes">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow reveal">Avaliações no Google</p>
+      <h2 class="split" data-split>Quem vem, <em class="serif-i gold-text">volta e indica</em></h2>
+      <p class="lead reveal" style="--d:.2s">O que os clientes da AgroCarmo escreveram no nosso perfil do Google.</p>
+    </div>
+    <div class="testi__grid" data-swipe>
+      {reviews.map((r, i) => (
+        <figure class="testi__card card reveal" style={`--d:${(i % 3) * 0.08}s`}>
+          <div class="testi__stars" role="img" aria-label="5 de 5 estrelas">{[0, 1, 2, 3, 4].map(() => <Icon name="star" class="ico star" />)}</div>
+          <blockquote>“{r.t}”</blockquote>
+          <figcaption>
+            <span class="testi__av" aria-hidden="true">{initials(r.n)}</span>
+            <span><strong>{r.n}</strong><small>{r.guide ? "Local Guide no Google" : "Cliente no Google"}</small></span>
+            <Icon name="google" class="ico testi__g" />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="swipe-dots" data-swipe-dots></div>
+    <div class="testi__more reveal">
+      <a class="link-arrow" href={SITE.mapsLink} target="_blank" rel="noopener">Ver todas as avaliações no Google <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>

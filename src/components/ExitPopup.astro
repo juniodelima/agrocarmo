@@ -1,5 +1,5 @@
 ---
-import { waLink } from "../data/site";
+import { waLink, SITE } from "../data/site";
 import Icon from "./Icon.astro";
 ---
 <div id="exit-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-hidden="true" hidden>
@@ -16,6 +16,9 @@ import Icon from "./Icon.astro";
     <div id="exit-footer">
       <a id="exit-cta" href={waLink("Olá! Vi o site da AgroCarmo e gostaria de atendimento.")} target="_blank" rel="noopener">
         <Icon name="whatsapp" /> Chamar no WhatsApp
+      </a>
+      <a id="exit-map" href={SITE.mapsLink} target="_blank" rel="noopener">
+        <Icon name="pin" /> Ver localização
       </a>
       <button id="exit-dismiss">Agora não, obrigado</button>
     </div>

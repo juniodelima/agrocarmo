@@ -9,6 +9,7 @@ import Icon from "./Icon.astro";
 </a>
 <nav class="mbar" aria-label="Atalhos">
   <a href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /><span>Como chegar</span></a>
+  <a href={`tel:+${SITE.whatsapp}`}><Icon name="phone" /><span>Ligar</span></a>
   <a class="mbar__wa" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a>
   <a href={SITE.instagramUrl} target="_blank" rel="noopener"><Icon name="instagram" /><span>Instagram</span></a>
 </nav>
