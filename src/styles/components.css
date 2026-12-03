@@ -680,8 +680,11 @@
 
 /* ============ AVALIAÇÕES (depoimentos reais do Google) ============ */
 .testi { background: radial-gradient(70% 60% at 50% 0%, rgba(217, 180, 90, 0.08), transparent 70%); }
-.testi__grid { columns: 3 300px; column-gap: 20px; }
-.testi__card { break-inside: avoid; margin: 0 0 20px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; }
+.testi__grid { position: relative; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 2px 12px; overscroll-behavior-x: contain; }
+.testi__grid::-webkit-scrollbar { display: none; }
+.testi__grid > * { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+@media (max-width: 1024px) { .testi__grid > * { flex-basis: calc((100% - 20px) / 2); } }
+.testi__card { margin: 0; justify-content: space-between; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; }
 .testi__stars { display: flex; gap: 3px; }
 .testi__stars .star { width: 17px; height: 17px; fill: var(--gold); stroke: var(--gold); }
 .testi__card blockquote { margin: 0; font-family: var(--font-display); font-size: 1.22rem; line-height: 1.45; color: var(--text); }
@@ -690,9 +693,19 @@
 .testi__card figcaption strong { display: block; font-size: 0.95rem; }
 .testi__card figcaption small { display: block; font-size: 0.78rem; color: var(--text-faint); }
 .testi__g { margin-left: auto; width: 20px; height: 20px; color: var(--text-faint); }
+.testi__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
+.testi .testi__dots { display: flex; gap: 6px; margin: 0; }
+.testi__dots button { width: 8px; height: 8px; padding: 0; border-radius: 99px; background: var(--line-strong); transition: width 0.35s var(--ease), background-color 0.3s; }
+.testi__dots button.on { width: 26px; background: var(--gold); }
+.testi__arrow { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.04); color: var(--gold-hi); transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease); }
+.testi__arrow:hover { border-color: var(--gold); background: rgba(217, 180, 90, 0.1); }
+.testi__arrow:active { transform: scale(0.94); }
+.testi__arrow .ico { width: 20px; height: 20px; }
+.testi__arrow[data-swipe-prev] .ico { transform: rotate(180deg); }
 .testi__more { text-align: center; margin-top: 18px; }
 @media (max-width: 720px) {
-  .testi__card { margin: 0; justify-content: space-between; }
+  .testi__nav { gap: 12px; margin-top: 16px; }
+  .testi__arrow { display: none; }
   .testi__card blockquote { font-size: 1.12rem; }
   .testi__more { margin-top: 22px; }
 }

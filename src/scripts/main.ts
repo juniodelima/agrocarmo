@@ -421,14 +421,26 @@ $$("[data-today]").forEach((el) => {
       d.tabIndex = -1;
       d.addEventListener("click", () => {
         const it = items[k];
-        track.scrollTo({ left: it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+        const startAligned = track.dataset.swipe === "all" && !mq.matches;
+        const left = startAligned ? it.offsetLeft - items[0].offsetLeft : it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2;
+        track.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
       });
       dotsBox.appendChild(d);
       return d;
     });
+    const always = track.dataset.swipe === "all";
+    const step = (dir: number) => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({ left: dir * (items[0].offsetWidth + gap), behavior: reduce ? "auto" : "smooth" });
+    };
+    track.parentElement?.querySelector("[data-swipe-prev]")?.addEventListener("click", () => step(-1));
+    track.parentElement?.querySelector("[data-swipe-next]")?.addEventListener("click", () => step(1));
     const update = () => {
-      if (!mq.matches) return;
-      const mid = track.scrollLeft + track.clientWidth / 2;
+      if (!mq.matches && !always) return;
+      const startAligned = always && !mq.matches;
+      const maxLeft = track.scrollWidth - track.clientWidth + 2;
+      dots.forEach((d, k) => { d.hidden = startAligned && items[k].offsetLeft - items[0].offsetLeft > maxLeft; });
+      const mid = startAligned ? track.scrollLeft + items[0].offsetLeft + items[0].offsetWidth / 2 : track.scrollLeft + track.clientWidth / 2;
       let best = 0, dist = Infinity;
       items.forEach((it, k) => {
         const c = it.offsetLeft + it.offsetWidth / 2;
@@ -440,6 +452,7 @@ $$("[data-today]").forEach((el) => {
     let raf = 0;
     track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
     mq.addEventListener("change", update);
+    if (always) window.addEventListener("resize", update, { passive: true });
     update();
   });
 })();
