@@ -21,22 +21,24 @@ const blogSchema = {
   blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.publishedAt.toISOString() })),
 };
 ---
-<Base title="Blog AgroCarmo | Dicas de Pet, Banho e Tosa e Agro" description="Dicas de banho e tosa, alimentação, saúde dos pets e criação de animais, escritas pela equipe da AgroCarmo, em Ceilândia-DF." schema={[breadcrumbSchema(crumbs), blogSchema]}>
-  <PageHero crumbs={crumbs} eyebrow="Blog AgroCarmo" title="Dicas para cuidar" titleAccent="melhor de quem você ama" lead="Banho e tosa, alimentação, saúde e criação de animais, explicados de um jeito simples pela equipe da AgroCarmo." />
-  <section class="section" style="padding-top:clamp(40px,6vw,80px)">
-    <div class="container">
-      <div class="cat-filter reveal" data-cat-filter role="group" aria-label="Filtrar por categoria">
-        <button aria-pressed="true" data-filter="todos">Todos</button>
-        {usadas.map(([k, v]) => <button aria-pressed="false" data-filter={k}>{v}</button>)}
+<Base title="Blog AgroCarmo | Dicas de Pet, Aquarismo e Agro" description="Dicas de banho e tosa, alimentação, saúde dos pets, aquarismo e aves, escritas pela equipe da AgroCarmo, em Ceilândia-DF." schema={[breadcrumbSchema(crumbs), blogSchema]}>
+  <PageHero crumbs={crumbs} num="—" label="Blog" lede="Banho e tosa, alimentação, saúde, aquarismo e aves, explicados de um jeito simples pela equipe da AgroCarmo.">
+    <Fragment slot="title">Dicas de quem cuida de bicho <span class="accent">todos os dias.</span></Fragment>
+  </PageHero>
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="cat-filter rv" data-cat-filter role="group" aria-label="Filtrar por categoria">
+        <button aria-pressed="true" data-filter="todos">Todos <span class="mono-num">{posts.length}</span></button>
+        {usadas.map(([k, v]) => <button aria-pressed="false" data-filter={k}>{v} <span class="mono-num">{posts.filter((p) => p.data.category === k).length}</span></button>)}
       </div>
-      <div class="grid-3">
+      <div class="bgrid bgrid--index">
         {posts.map((p, i) => (
-          <div data-cat={p.data.category} class="cat-wrap">
+          <div data-cat={p.data.category} class={`cat-wrap ${i === 0 ? "cat-wrap--feat" : ""}`}>
             <BlogCard post={p} featured={i === 0} i={i} />
           </div>
         ))}
       </div>
     </div>
   </section>
-  <CtaBand title="Ficou com alguma" accent="dúvida?" text="Chame a equipe da AgroCarmo no WhatsApp. A gente responde rapidinho." msg="Olá! Li o blog da AgroCarmo e fiquei com uma dúvida:" button="Perguntar no WhatsApp" />
+  <CtaBand title="Ficou com alguma dúvida?" text="Chame a equipe da AgroCarmo no WhatsApp. A gente responde rapidinho." msg="Olá! Li o blog da AgroCarmo e fiquei com uma dúvida:" button="Perguntar no WhatsApp" />
 </Base>

@@ -10,11 +10,11 @@ export function businessSchema() {
     name: SITE.nomeCompleto,
     alternateName: ["AgroCarmo", "Agro Carmo", "Agro Carmo Agropecuária e Petshop"],
     description:
-      "Agropecuária e pet shop em Ceilândia (Sol Nascente/Pôr do Sol), Brasília-DF. Banho e tosa, táxi dog, rações, acessórios pet e produtos agropecuários.",
+      "Pet shop e agropecuária em Ceilândia Norte, Brasília-DF. Banho e tosa, aquarismo, rações e produtos para cães, gatos, peixes, papagaios, pássaros e animais de criação.",
     url: `${U}/`,
     telephone: SITE.telefoneSchema,
     ...(SITE.email ? { email: SITE.email } : {}),
-    image: [`${U}/og-image.jpg`, `${U}/images/fachada-agrocarmo-sol-nascente-ceilandia.webp`],
+    image: [`${U}/og-image.jpg`, `${U}/images/fachada-agrocarmo-ceilandia-norte.webp`],
     logo: `${U}/logo-agrocarmo.png`,
     priceRange: "$$",
     currenciesAccepted: "BRL",
@@ -22,7 +22,7 @@ export function businessSchema() {
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.endereco.linha1,
-      addressLocality: `${SITE.endereco.regiao}, ${SITE.endereco.cidade}`,
+      addressLocality: `${SITE.endereco.bairro}, ${SITE.endereco.cidade}`,
       addressRegion: SITE.endereco.uf,
       postalCode: SITE.endereco.cep,
       addressCountry: "BR",

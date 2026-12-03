@@ -6,9 +6,11 @@ import { breadcrumbSchema } from "../lib/schema";
 const crumbs = [{ name: "Início", href: "/" }, { name: "Política de privacidade", href: "/politica-de-privacidade/" }];
 ---
 <Base title="Política de Privacidade | AgroCarmo" description="Como a AgroCarmo trata seus dados neste site. Transparência e respeito à LGPD." schema={[breadcrumbSchema(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow="Transparência" title="Política de" titleAccent="privacidade" lead="Respeitamos seus dados. Aqui explicamos, de forma simples, o que acontece com as informações que você compartilha com a AgroCarmo." />
-  <section class="section">
-    <div class="container-narrow prose">
+  <PageHero crumbs={crumbs} num="—" label="Transparência" lede="Respeitamos seus dados. Aqui explicamos, de forma simples, o que acontece com as informações que você compartilha com a AgroCarmo.">
+    <Fragment slot="title">Política de <span class="accent">privacidade.</span></Fragment>
+  </PageHero>
+  <section class="sec sec--tight">
+    <div class="wrap-text prose">
       <h2>Quais dados coletamos</h2>
       <p>Este site não possui cadastro nem armazena dados pessoais em banco de dados. Quando você usa o formulário de contato, as informações (nome, telefone e mensagem) são montadas no seu próprio navegador e enviadas diretamente para o nosso WhatsApp, apenas se você confirmar o envio.</p>
       <h2>Como usamos as informações</h2>

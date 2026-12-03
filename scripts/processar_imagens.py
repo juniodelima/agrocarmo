@@ -18,14 +18,18 @@ FOTOS = {
     "WhatsApp Image 2026-12-02 at 17.11.05.jpeg": "shih-tzu-tosa-bone-agrocarmo",
     "WhatsApp Image 2026-12-03 at 14.44.49 (1).jpeg": "acessorios-pet-shop-ceilandia",
     "WhatsApp Image 2026-12-03 at 14.44.49.jpeg": "racoes-pet-shop-ceilandia",
-    "WhatsApp Image 2026-12-03 at 14.44.50.jpeg": "fachada-agrocarmo-sol-nascente-ceilandia",
+    "WhatsApp Image 2026-12-03 at 14.44.50.jpeg": "fachada-agrocarmo-ceilandia-norte",
+    # quadros extraídos do vídeo do aquarismo (ficam em assets-src/)
+    os.path.join(ROOT, "assets-src", "aq-30.jpg"): "aquario-kinguios-agrocarmo",
+    os.path.join(ROOT, "assets-src", "aq-39.jpg"): "peixes-ornamentais-ceilandia",
+    os.path.join(ROOT, "assets-src", "aq-47.jpg"): "betta-aquario-decorado-agrocarmo",
 }
 manifest = {}
 for src, name in FOTOS.items():
     im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, src))).convert("RGB")
     w, h = im.size
     manifest[name] = {"w": w, "h": h}
-    for width in sorted({480, min(w, 1440)}):
+    for width in sorted({min(480, w), min(w, 1440)}):
         r = im if width == w else im.resize((width, round(h * width / w)), Image.LANCZOS)
         suffix = "" if width == min(w, 1440) else f"-{width}"
         path = os.path.join(OUT, f"{name}{suffix}.webp")

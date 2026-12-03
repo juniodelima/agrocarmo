@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import SecHead from "../components/SecHead.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import OtherServices from "../components/OtherServices.astro";
+import { SITE, waLink } from "../data/site";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../lib/schema";
+
+const crumbs = [{ name: "Início", href: "/" }, { name: "Aquarismo", href: "/aquarismo/" }];
+const msg = "Olá! Gostaria de informações sobre peixes e aquários na AgroCarmo.";
+const itens = [
+  { t: "Peixes ornamentais", d: "Saudáveis, vibrantes e prontos para alegrar seu aquário." },
+  { t: "Rações premium", d: "Nutrição completa para cada espécie." },
+  { t: "Acessórios e decorações", d: "Filtros, bombas, plantas e ornamentos que fazem toda diferença." },
+  { t: "Produtos de manutenção", d: "Mantenha a água cristalina e seus peixes felizes." },
+];
+const faq = [
+  { p: "Quais peixes ornamentais a AgroCarmo vende?", r: "Trabalhamos com peixes ornamentais de água doce, como kinguios, bettas e outras espécies populares para aquários. A variedade muda conforme a reposição: consulte as espécies disponíveis pelo WhatsApp." },
+  { p: "Vocês vendem filtros, bombas e decoração para aquário?", r: "Sim. Temos filtros, bombas, plantas, ornamentos e acessórios para montar e manter o seu aquário." },
+  { p: "Quanto tempo esperar para colocar peixes num aquário novo?", r: "O ideal é montar o aquário, ligar o filtro, usar condicionador de água e esperar alguns dias antes de colocar os peixes, sempre aos poucos. No balcão explicamos o passo a passo." },
+  { p: "Qual ração dar para o meu peixe?", r: "Depende da espécie e do tamanho. Peixes de superfície, de fundo, bettas e kinguios têm necessidades diferentes. Leve o nome da espécie ou uma foto que indicamos a ração certa." },
+];
+---
+<Base
+  title="Aquarismo em Ceilândia | Peixes e Aquários | AgroCarmo"
+  description="Aquarismo em Ceilândia Norte: peixes ornamentais, rações premium, filtros, bombas, plantas, decoração e produtos de manutenção."
+  image="/images/aquario-kinguios-agrocarmo.webp"
+  imageAlt="Aquário com kinguios na seção de aquarismo da AgroCarmo"
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: "Aquarismo em Ceilândia", serviceType: "Venda de peixes ornamentais e produtos para aquários", description: "Peixes ornamentais, rações premium, filtros, bombas, plantas, decorações e produtos de manutenção de aquários em Ceilândia Norte, Brasília-DF.", href: "/aquarismo/" }),
+    faqSchema(faq),
+  ]}
+  preload="/video/aquarismo-poster.jpg"
+>
+  <PageHero crumbs={crumbs} num="03" label="Aquarismo" lede="Na AgroCarmo, você encontra tudo para cuidar e embelezar seu mundo subaquático." video="/video/aquarismo-agrocarmo.mp4" poster="/video/aquarismo-poster.jpg" caption="Seção de aquarismo · vídeo">
+    <Fragment slot="title">Aquarismo em Ceilândia: <span class="accent">seu mundo subaquático.</span></Fragment>
+    <div class="btns">
+      <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Consultar peixes</a>
+      <a class="btn btn-line" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Localização</a>
+    </div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <SecHead num="01" label="Na seção" lede="Visite nossa seção de aquarismo e descubra o melhor para o seu aquário.">
+        Tudo para cuidar e embelezar <span class="accent">o seu aquário.</span>
+      </SecHead>
+      <ol class="idx idx--4">
+        {itens.map((f, i) => (
+          <li class="rv" style={`--d:${i * 0.06}s`}><span class="mono-num">{String(i + 1).padStart(2, "0")}</span><h3>{f.t}</h3><p>{f.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec aqua">
+    <div class="wrap">
+      <SecHead num="02" label="Nos aquários">Kinguios, bettas e <span class="accent">muita cor.</span></SecHead>
+      <div class="aqua__strip">
+        <figure class="fig">
+          <div class="fig__img rv-img" style="aspect-ratio:9/16"><div><Img name="aquario-kinguios-agrocarmo" alt="Aquário com kinguios laranja na AgroCarmo" sizes="(max-width: 720px) 80vw, 30vw" /></div></div>
+          <figcaption><span>01 — Kinguios</span></figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="fig__img rv-img" style="aspect-ratio:9/16;--d:.1s"><div><Img name="peixes-ornamentais-ceilandia" alt="Peixes ornamentais coloridos em aquário na AgroCarmo, Ceilândia" sizes="(max-width: 720px) 80vw, 30vw" /></div></div>
+          <figcaption><span>02 — Peixes ornamentais</span></figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="fig__img rv-img" style="aspect-ratio:9/16;--d:.2s"><div><Img name="betta-aquario-decorado-agrocarmo" alt="Peixe betta em aquário decorado na AgroCarmo" sizes="(max-width: 720px) 80vw, 30vw" /></div></div>
+          <figcaption><span>03 — Betta</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <SecHead num="03" label="Primeiro aquário">Vai montar o primeiro? <span class="accent">A gente ajuda.</span></SecHead>
+      <ol class="steps steps--light">
+        <li class="rv"><span class="mono-num">Passo 01</span><h3>Escolha o aquário</h3><p>Tamanho de acordo com o espaço e com os peixes que você quer ter.</p></li>
+        <li class="rv" style="--d:.08s"><span class="mono-num">Passo 02</span><h3>Monte e ligue</h3><p>Substrato, plantas, filtro e água tratada com condicionador.</p></li>
+        <li class="rv" style="--d:.16s"><span class="mono-num">Passo 03</span><h3>Espere a água</h3><p>Alguns dias com o filtro ligado antes de receber os peixes.</p></li>
+        <li class="rv" style="--d:.24s"><span class="mono-num">Passo 04</span><h3>Peixes aos poucos</h3><p>Poucos de cada vez, com ração na medida certa.</p></li>
+      </ol>
+      <p class="rv" style="margin-top:32px"><a class="tlink" href="/blog/como-montar-primeiro-aquario/">Guia completo: como montar seu primeiro aquário <Icon name="arrowUR" /></a></p>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Dúvidas sobre aquarismo" num="04" />
+  <CtaBand title="Quer ver os peixes de hoje?" text="Chame no WhatsApp e pergunte quais espécies chegaram. Ou venha conhecer a seção de aquarismo." msg={msg} button="Consultar peixes" />
+  <OtherServices current="aquarismo" />
+</Base>

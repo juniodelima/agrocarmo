@@ -6,17 +6,15 @@ import Icon from "./Icon.astro";
   <div id="exit-card">
     <button id="exit-close" aria-label="Fechar popup"><Icon name="x" /></button>
     <div id="exit-header">
-      <div class="exit-icon-wrap"><Icon name="paw" /></div>
-      <p class="exit-eyebrow">AgroCarmo · Ceilândia/DF</p>
-      <p id="exit-title">Espera! Seu pet merece o melhor cuidado.</p>
+      <img src="/images/emblema-agrocarmo.webp" alt="" width="341" height="360" />
+      <p class="mono">AgroCarmo · Ceilândia Norte</p>
+      <p id="exit-title">Antes de sair: fale com a gente.</p>
     </div>
     <div id="exit-body">
-      <p>Banho e tosa com carinho, <strong>táxi dog que busca e leva em casa</strong>, rações e tudo para o seu pet e para o campo, aqui no Sol Nascente. Chame no <strong>WhatsApp</strong> e garanta o horário do seu pet.</p>
+      <p>Banho e tosa, rações, aquarismo e produtos para aves e para o campo. Chame no <strong>WhatsApp</strong> e tire sua dúvida ou garanta o horário do seu pet.</p>
     </div>
     <div id="exit-footer">
-      <a id="exit-cta" href={waLink("Olá! Vi o site da AgroCarmo e quero agendar um horário para o meu pet.")} target="_blank" rel="noopener">
-        <Icon name="whatsapp" /> Agendar agora no WhatsApp
-      </a>
+      <a id="exit-cta" class="btn btn-wa" href={waLink("Olá! Vi o site da AgroCarmo e gostaria de atendimento.")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chamar no WhatsApp</a>
       <button id="exit-dismiss">Agora não, obrigado</button>
     </div>
   </div>

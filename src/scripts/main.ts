@@ -6,7 +6,7 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/* ---------- 1. Títulos com palavras que sobem ---------- */
+/* ---------- 1. Títulos: palavras que sobem ---------- */
 function splitWords(el: HTMLElement) {
   let i = 0;
   const walk = (node: Node) => {
@@ -26,19 +26,7 @@ function splitWords(el: HTMLElement) {
           frag.appendChild(w);
         });
         child.replaceWith(frag);
-      } else if (child.nodeType === 1) {
-        const elc = child as HTMLElement;
-        // elementos com gradiente: envolve o elemento inteiro para não quebrar o background-clip
-        if (elc.classList.contains("gold-text")) {
-          const w = document.createElement("span");
-          w.className = "w";
-          const inner = document.createElement("span");
-          inner.style.setProperty("--i", String(i++));
-          elc.replaceWith(w);
-          inner.appendChild(elc);
-          w.appendChild(inner);
-        } else walk(elc);
-      }
+      } else if (child.nodeType === 1 && (child as Element).tagName !== "A") walk(child);
     });
   };
   walk(el);
@@ -50,45 +38,26 @@ const io = new IntersectionObserver(
   (entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }),
-  { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
+  { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
 );
-$$(".reveal, .reveal-scale, .reveal-clip, [data-split]").forEach((el) => {
-  if (el.hasAttribute("data-split-now")) requestAnimationFrame(() => el.classList.add("in"));
+$$(".rv, .rv-img, [data-rv], [data-split]").forEach((el) => {
+  if (el.hasAttribute("data-split-now") || el.hasAttribute("data-rv-now")) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
   else io.observe(el);
 });
 
-/* ---------- 3. Header, progresso, voltar ao topo, parallax, linha dos passos ---------- */
+/* ---------- 3. Header e voltar ao topo ---------- */
 const header = $("[data-header]");
-const progress = $(".progress");
 const toTop = $("[data-totop]");
-const parallax = reduce ? [] : $$("[data-parallax]");
-const steps = $("[data-steps]");
 let lastY = window.scrollY;
 let ticking = false;
 function onScroll() {
   const y = window.scrollY;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const p = max > 0 ? y / max : 0;
-  progress?.style.setProperty("--p", p.toFixed(4));
-  toTop?.style.setProperty("--p", p.toFixed(4));
   toTop?.classList.toggle("show", y > 700);
   if (header) {
-    header.classList.toggle("is-scrolled", y > 30);
+    header.classList.toggle("is-scrolled", y > 20);
     const menuOpen = document.documentElement.classList.contains("menu-open");
     header.classList.toggle("is-hidden", !menuOpen && y > 500 && y > lastY + 4);
     if (y < lastY - 4) header.classList.remove("is-hidden");
-  }
-  parallax.forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    const speed = parseFloat(el.dataset.parallax || "0");
-    const center = r.top + r.height / 2 - innerHeight / 2;
-    el.style.transform = `translate3d(0, ${(center * speed).toFixed(1)}px, 0)`;
-  });
-  if (steps) {
-    const r = steps.getBoundingClientRect();
-    const sp = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
-    steps.querySelector<HTMLElement>(".steps__line")?.style.setProperty("--sp", sp.toFixed(3));
   }
   lastY = y;
   ticking = false;
@@ -110,24 +79,34 @@ burger?.addEventListener("click", () => setMenu(!document.documentElement.classL
 $$("a", mnav || document.createElement("div")).forEach((a) => a.addEventListener("click", () => setMenu(false)));
 addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-/* ---------- 5. Botões magnéticos e spotlight nos cards ---------- */
-if (finePointer && !reduce) {
-  $$("[data-magnetic]").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.22;
-      const y = (e.clientY - r.top - r.height / 2) * 0.3;
-      el.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+/* ---------- 5. Lista de serviços: foto que segue o cursor ---------- */
+const svl = $("[data-svl]");
+const float = $("[data-svl-float]");
+if (svl && float && finePointer && !reduce) {
+  const fimg = float.querySelector("img")!;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, on = false;
+  const loop = () => {
+    cx += (tx - cx) * 0.16;
+    cy += (ty - cy) * 0.16;
+    float.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    raf = on || Math.abs(tx - cx) > 0.5 ? requestAnimationFrame(loop) : 0;
+  };
+  svl.addEventListener("pointermove", (e) => {
+    tx = e.clientX + 28; ty = e.clientY - 110;
+    if (!raf) raf = requestAnimationFrame(loop);
   });
-  $$(".spot").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  $$<HTMLAnchorElement>("a[data-img]", svl).forEach((a) => {
+    a.addEventListener("pointerenter", (e) => {
+      const src = a.dataset.img;
+      if (!src) { float.classList.remove("show"); return; }
+      if (!float.classList.contains("show")) { cx = tx = e.clientX + 28; cy = ty = e.clientY - 110; }
+      if (fimg.getAttribute("src") !== src) fimg.src = src;
+      on = true;
+      float.classList.add("show");
+      if (!raf) raf = requestAnimationFrame(loop);
     });
   });
+  svl.addEventListener("pointerleave", () => { on = false; float.classList.remove("show"); });
 }
 
 /* ---------- 6. Aberto agora (horário de Brasília) ---------- */
@@ -146,32 +125,25 @@ $$("[data-open-status]").forEach((el) => {
     const st = statusAgora(JSON.parse(el.dataset.hours || "[]"));
     el.textContent = el.classList.contains("open-pill") ? (st.open ? "Aberto agora" : "Fechado agora") : st.txt;
     el.classList.toggle("is-closed", !st.open);
-    el.closest(".hero__chip")?.querySelector(".dot-live")?.classList.toggle("is-closed", !st.open);
+    el.parentElement?.querySelector("[data-open-dot]")?.classList.toggle("is-closed", !st.open);
   } catch { /* mantém texto padrão */ }
 });
 
-/* ---------- 7. Mitos e verdades ---------- */
+/* ---------- 7. Mito ou verdade ---------- */
 const myths = $$("[data-myth]");
 const mythCount = $("[data-myth-count]");
 const revealed = new Set<number>();
-myths.forEach((card, i) => {
-  card.addEventListener("click", () => {
-    const on = card.getAttribute("aria-pressed") !== "true";
-    card.setAttribute("aria-pressed", String(on));
-    if (on) revealed.add(i);
+myths.forEach((btn, i) => {
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    const ans = btn.nextElementSibling as HTMLElement | null;
+    if (ans) ans.hidden = !open;
+    btn.parentElement?.classList.toggle("is-open", open);
+    if (open) revealed.add(i);
     if (mythCount) mythCount.textContent = String(revealed.size);
   });
 });
-if (myths[0] && !reduce) {
-  const mio = new IntersectionObserver((en) => {
-    if (en[0].isIntersecting) {
-      mio.disconnect();
-      setTimeout(() => myths[0].setAttribute("aria-pressed", "true"), 900);
-      setTimeout(() => myths[0].setAttribute("aria-pressed", "false"), 2500);
-    }
-  }, { threshold: 0.5 });
-  mio.observe(myths[0]);
-}
 
 /* ---------- 8. Galeria: lightbox + carrossel mobile ---------- */
 const lb = $("#lb-overlay");

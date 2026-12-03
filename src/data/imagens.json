@@ -27,8 +27,20 @@
     "w": 804,
     "h": 1072
   },
-  "fachada-agrocarmo-sol-nascente-ceilandia": {
+  "fachada-agrocarmo-ceilandia-norte": {
     "w": 804,
     "h": 603
+  },
+  "aquario-kinguios-agrocarmo": {
+    "w": 464,
+    "h": 832
+  },
+  "peixes-ornamentais-ceilandia": {
+    "w": 464,
+    "h": 832
+  },
+  "betta-aquario-decorado-agrocarmo": {
+    "w": 464,
+    "h": 832
   }
 }

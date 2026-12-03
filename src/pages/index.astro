@@ -3,215 +3,183 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Img from "../components/Img.astro";
+import SecHead from "../components/SecHead.astro";
+import ServiceList from "../components/ServiceList.astro";
 import Myths from "../components/Myths.astro";
 import Gallery from "../components/Gallery.astro";
 import Faq from "../components/Faq.astro";
 import Location from "../components/Location.astro";
 import BlogCard from "../components/BlogCard.astro";
-import { SERVICOS, SITE, waLink, FAQ_GERAL } from "../data/site";
+import { SITE, waLink, FAQ_GERAL, ANIMAIS } from "../data/site";
 import { faqSchema } from "../lib/schema";
 
 const posts = (await getCollection("blog")).sort((a, b) => +b.data.publishedAt - +a.data.publishedAt).slice(0, 3);
-const marquee = ["Banho e Tosa", "Táxi Dog", "Rações Premium", "Acessórios Pet", "Agropecuária", "Jardinagem", "Rações para Aves", "Roupinhas e Caminhas"];
-const passos = [
-  { i: "chat", t: "Chame no WhatsApp", d: "Escolha o serviço e o melhor horário. Respondemos rapidinho." },
-  { i: "car", t: "Táxi dog, se quiser", d: "Buscamos seu pet em casa com segurança, sem você sair da rotina." },
-  { i: "drop", t: "Banho e tosa com carinho", d: "Produtos certos para o pelo, secagem cuidadosa e muita paciência." },
-  { i: "heart", t: "Volta cheiroso e feliz", d: "Com laço ou bandana de presente, pronto para receber carinho." },
-];
-const difs = [
-  { i: "sprout", t: "Agro e pet num só lugar", d: "Ração do cachorro, milho das galinhas e a mangueira do quintal na mesma compra." },
-  { i: "heart", t: "Carinho em cada banho", d: "Tratamos cada pet como se fosse da família, respeitando o tempo e o jeito dele." },
-  { i: "pin", t: "Pertinho de casa", d: "No Sol Nascente, com acesso fácil para Pôr do Sol, P Norte, Setor O e toda Ceilândia." },
-  { i: "chat", t: "Atendimento no WhatsApp", d: "Agende, tire dúvidas e consulte produtos sem sair de casa." },
+const aquarismo = [
+  ["Peixes ornamentais", "saudáveis, vibrantes e prontos para alegrar seu aquário."],
+  ["Rações premium", "nutrição completa para cada espécie."],
+  ["Acessórios e decorações", "filtros, bombas, plantas e ornamentos que fazem toda diferença."],
+  ["Produtos de manutenção", "mantenha a água cristalina e seus peixes felizes."],
 ];
 ---
 <Base
   title="Pet Shop e Agropecuária em Ceilândia | AgroCarmo"
-  description="Pet shop e agropecuária no Sol Nascente, Ceilândia-DF. Banho e tosa, táxi dog, rações e acessórios. Agende pelo WhatsApp (61) 99965-5654."
+  description="Pet shop e agropecuária em Ceilândia Norte: banho e tosa, aquarismo, rações e produtos para cães, gatos, peixes, papagaios e mais."
   schema={[faqSchema(FAQ_GERAL)]}
-  preload="/images/samoieda-banho-e-tosa-ceilandia-480.webp"
+  preload="/images/fachada-agrocarmo-ceilandia-norte.webp"
+  preloadSrcset="/images/fachada-agrocarmo-ceilandia-norte-480.webp 480w, /images/fachada-agrocarmo-ceilandia-norte.webp 804w"
+  preloadSizes="(max-width: 900px) 92vw, 640px"
 >
-  <!-- ================= HERO ================= -->
-  <section class="hero grain">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <svg class="furrows furrows--hero" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <path d={`M-60 ${520 + i * 44} C 380 ${420 + i * 38}, 960 ${700 + i * 14}, 1500 ${430 + i * 52}`} style={`--i:${i}`} pathLength="1" />
-      ))}
-    </svg>
-    <div class="container hero__in">
-      <div class="hero__txt">
-        <p class="eyebrow hero__eyebrow">Agropecuária e Pet Shop · Ceilândia-DF</p>
-        <h1 class="split hero__title" data-split data-split-now>
-          Pet shop e agropecuária em Ceilândia com <em class="serif-i gold-text">carinho de verdade</em>
-        </h1>
-        <p class="lead hero__lead">
-          Banho e tosa, táxi dog, rações, acessórios e tudo para o campo, no Sol Nascente. Do seu cachorro às suas galinhas, a AgroCarmo cuida de quem você ama.
-        </p>
-        <div class="btn-row hero__ctas">
-          <a class="btn btn-gold" href={waLink("Olá! Vim pelo site da AgroCarmo e quero agendar um banho e tosa.")} target="_blank" rel="noopener" data-magnetic>
-            <Icon name="whatsapp" /> Agendar banho e tosa
-          </a>
-          <a class="btn btn-ghost" href="#servicos">Ver serviços <Icon name="arrow" /></a>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap hero__wrap">
+      <ul class="hero__bar mono">
+        <li><span class="dot" data-open-dot></span><span data-open-status data-hours={JSON.stringify(SITE.horarios)}>Atendimento todos os dias</span></li>
+        <li>{SITE.endereco.linhaCurta} · Ceilândia Norte</li>
+        <li><a href={SITE.instagramUrl} target="_blank" rel="noopener">@{SITE.instagram}</a></li>
+      </ul>
+
+      <div class="hero__grid">
+        <div class="hero__txt">
+          <h1 class="split hero__h1" data-split data-split-now>
+            Pet shop e agropecuária em Ceilândia para <span class="accent">cães, gatos, peixes, papagaios</span> e muito mais.
+          </h1>
+          <p class="lede hero__lede">
+            Banho e tosa, aquarismo, rações, produtos para aves e tudo para o campo, num só endereço em Ceilândia Norte. Do aquário ao pasto, a gente cuida de todos os bichos da sua casa.
+          </p>
+          <div class="btns hero__btns">
+            <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chamar no WhatsApp</a>
+            <a class="btn btn-line" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Ver localização</a>
+          </div>
         </div>
-        <ul class="trust">
-          <li><Icon name="scissors" /><span><strong>Banho e tosa</strong> todas as raças</span></li>
-          <li><Icon name="car" /><span><strong>Táxi dog</strong> busca e leva</span></li>
-          <li><Icon name="sprout" /><span><strong>Agro + Pet</strong> num só lugar</span></li>
+
+        <figure class="fig hero__fig">
+          <div class="fig__img hero__img rv-img" data-rv-now>
+            <div><Img name="fachada-agrocarmo-ceilandia-norte" alt="Fachada da loja AgroCarmo Agropecuária e Pet em Ceilândia Norte, Brasília-DF" eager sizes="(max-width: 900px) 92vw, 640px" /></div>
+          </div>
+          <figcaption><span>Fig. 01 — Nossa loja, Ceilândia Norte</span><span>{SITE.coordenadas}</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__animals">
+        <p class="mono">Atendemos</p>
+        <ul>
+          {ANIMAIS.map((a, i) => <li style={`--d:${0.9 + i * 0.06}s`}>{a}</li>)}
         </ul>
       </div>
-
-      <div class="hero__art" aria-hidden="false">
-        <div class="hero__ring"></div>
-        <div class="hero__card hero__card--main" data-parallax="-0.06">
-          <Img name="samoieda-banho-e-tosa-ceilandia" alt="Samoieda branco de gravatinha depois do banho e tosa na AgroCarmo em Ceilândia" eager sizes="(max-width: 900px) 62vw, 380px" />
-        </div>
-        <div class="hero__card hero__card--a" data-parallax="0.1">
-          <Img name="yorkshire-tosa-lacinho-agrocarmo" alt="Yorkshire de lacinho após a tosa" sizes="200px" />
-        </div>
-        <div class="hero__card hero__card--b" data-parallax="0.16">
-          <Img name="shih-tzu-tosa-bone-agrocarmo" alt="Shih tzu de boné depois do banho" sizes="180px" />
-        </div>
-        <div class="hero__badge" aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-            <text><textPath href="#circ">BANHO • TOSA • TÁXI DOG • AGRO • PET • </textPath></text>
-          </svg>
-          <img src="/images/emblema-agrocarmo.webp" alt="" width="341" height="360" />
-        </div>
-        <div class="hero__chip glass" data-parallax="0.12">
-          <span class="dot-live"></span>
-          <span><strong data-open-status data-hours={JSON.stringify(SITE.horarios)}>Atendimento hoje</strong><small>EQNP 11/7, Sol Nascente</small></span>
-        </div>
-      </div>
-    </div>
-    <a href="#servicos" class="hero__scroll" aria-label="Rolar para os serviços"><span></span></a>
-  </section>
-
-  <!-- ================= MARQUEE ================= -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      {[0, 1].map(() => (
-        <div class="marquee__group">
-          {marquee.map((m) => (<><span>{m}</span><svg viewBox="0 0 24 24" class="marquee__star"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg></>))}
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <!-- ================= SERVIÇOS ================= -->
-  <section class="section" id="servicos">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow reveal">Nossos serviços</p>
-        <h2 class="split" data-split>Tudo para o seu pet <em class="serif-i gold-text">e para o campo</em></h2>
-        <p class="lead reveal" style="--d:.2s">Do banho cheiroso à ração das galinhas: quatro frentes de cuidado num endereço só, aqui em Ceilândia.</p>
-      </div>
-      <div class="bento">
-        {SERVICOS.map((s, i) => (
-          <a href={s.href} class={`svc svc--${i} spot reveal`} style={`--d:${i * 0.08}s`}>
-            <div class="svc__img"><Img name={s.imagem} alt={s.alt} sizes={i === 0 ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 900px) 100vw, 40vw"} /></div>
-            <div class="svc__body">
-              <span class="ico-badge"><Icon name={s.icone} /></span>
-              <h3>{s.titulo} <span class="sr-only">em Ceilândia</span></h3>
-              <p>{s.curto}</p>
-              <span class="link-arrow">Conhecer <Icon name="arrow" /></span>
-            </div>
-          </a>
-        ))}
-      </div>
     </div>
   </section>
 
-  <!-- ================= AGRO + PET ================= -->
-  <section class="section section--cream about">
-    <div class="container grid-2">
-      <div class="about__media reveal-clip">
-        <div class="photo about__photo" data-parallax="0.05">
-          <Img name="fachada-agrocarmo-sol-nascente-ceilandia" alt="Fachada da AgroCarmo Agropecuária e Pet no Sol Nascente, em Ceilândia" sizes="(max-width: 900px) 100vw, 50vw" />
-        </div>
-        <div class="about__stamp glass-light">
-          <img src="/images/emblema-agrocarmo.webp" alt="" width="341" height="360" loading="lazy" />
-          <span>Sol Nascente<br /><strong>Ceilândia · DF</strong></span>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow reveal">Por que a AgroCarmo</p>
-        <h2 class="split" data-split>Do quintal à caminha, <em class="serif-i gold-text">a gente entende</em></h2>
-        <p class="reveal" style="--d:.15s">A AgroCarmo nasceu para reunir, num só lugar, o que a família de Ceilândia precisa para cuidar dos seus bichos: o cachorro que dorme no sofá, o gato da janela, as galinhas do quintal e o cavalo da chácara.</p>
-        <p class="reveal" style="--d:.2s">Aqui você encontra banho e tosa feitos com paciência, ração de qualidade, acessórios e produtos agropecuários, com atendimento de vizinho, que conhece o nome do seu pet.</p>
-        <div class="difs">
-          {difs.map((d, i) => (
-            <div class="dif reveal" style={`--d:${0.1 + i * 0.07}s`}>
-              <span class="ico-badge"><Icon name={d.i} /></span>
-              <div><h3>{d.t}</h3><p>{d.d}</p></div>
-            </div>
-          ))}
-        </div>
-        <a href="/sobre/" class="link-arrow reveal">Conheça nossa história <Icon name="arrow" /></a>
-      </div>
+  <!-- ============ 01 SERVIÇOS ============ -->
+  <section class="sec" id="servicos">
+    <div class="wrap">
+      <SecHead num="01" label="Serviços" lede="Cinco frentes, um balcão. Escolha o que você procura.">
+        Tudo o que os seus animais precisam, <span class="accent">num endereço só.</span>
+      </SecHead>
+      <ServiceList />
     </div>
   </section>
 
-  <!-- ================= COMO FUNCIONA ================= -->
-  <section class="section steps-sec grain">
-    <div class="container">
-      <div class="section-head center">
-        <p class="eyebrow reveal">Banho e tosa sem complicação</p>
-        <h2 class="split" data-split>Do agendamento ao <em class="serif-i gold-text">rabinho abanando</em></h2>
-      </div>
-      <ol class="steps" data-steps>
-        <div class="steps__line" aria-hidden="true"><span></span></div>
-        {passos.map((p, i) => (
-          <li class="step reveal" style={`--d:${i * 0.12}s`}>
-            <span class="step__n">{i + 1}</span>
-            <span class="ico-badge"><Icon name={p.i} /></span>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="center-cta reveal">
-        <a class="btn btn-gold" href="/banho-e-tosa/" data-magnetic>Ver tudo sobre banho e tosa <Icon name="arrow" /></a>
-      </div>
-    </div>
-  </section>
-
-  <Myths />
-  <Gallery />
-
-  <!-- ================= AVALIAÇÕES ================= -->
-  <section class="section--tight">
-    <div class="container">
-      <div class="reviews reveal-scale">
-        <div class="reviews__stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" class="ico star" />)}</div>
-        <h2 class="reviews__title">Já é cliente? <em class="serif-i gold-text">Conte como foi.</em></h2>
-        <p>Sua avaliação no Google ajuda outras famílias de Ceilândia a encontrarem um lugar de confiança para os seus pets. Leva menos de um minuto.</p>
-        <div class="btn-row" style="justify-content:center">
-          <a class="btn btn-gold" href={SITE.mapsLink} target="_blank" rel="noopener" data-magnetic><Icon name="google" /> Avaliar no Google</a>
-          <a class="btn btn-ghost" href={`https://www.instagram.com/${SITE.instagram}/`} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir @{SITE.instagram}</a>
+  <!-- ============ 02 BANHO E TOSA ============ -->
+  <section class="sec light">
+    <div class="wrap">
+      <SecHead num="02" label="Banho e tosa">Seu pet volta para casa <span class="accent">cheiroso e bem cuidado.</span></SecHead>
+      <div class="feature">
+        <figure class="fig feature__fig">
+          <div class="fig__img rv-img" style="aspect-ratio:4/5"><div><Img name="samoieda-banho-e-tosa-ceilandia" alt="Samoieda branco de gravatinha depois do banho na AgroCarmo" sizes="(max-width: 900px) 92vw, 520px" /></div></div>
+          <figcaption><span>Fig. 02 — Samoieda, banho e escovação</span></figcaption>
+        </figure>
+        <div class="feature__txt">
+          <p class="lede rv">Banho completo com produtos certos para cada pelo, secagem cuidadosa, limpeza de ouvidos e corte de unhas. Na tosa, você escolhe o estilo e a gente capricha.</p>
+          <dl class="spec rv" style="--d:.1s">
+            <div><dt class="mono">Higiênica</dt><dd>Barriga, patinhas e região íntima, para manter a limpeza entre as tosas.</dd></div>
+            <div><dt class="mono">Máquina</dt><dd>Pelo curto e uniforme, prático e fresco para o calor de Brasília.</dd></div>
+            <div><dt class="mono">Tesoura</dt><dd>Acabamento natural e volumoso, com cara de filhote.</dd></div>
+            <div><dt class="mono">Da raça</dt><dd>Shih tzu, lhasa, yorkshire, poodle, spitz e outras.</dd></div>
+          </dl>
+          <div class="btns rv" style="--d:.2s">
+            <a class="btn btn-dark" href={waLink("Olá! Quero agendar um banho e tosa na AgroCarmo.")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Agendar banho e tosa</a>
+            <a class="btn btn-line" href="/banho-e-tosa/">Saiba mais <Icon name="arrowUR" class="ico go" /></a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= BLOG ================= -->
-  <section class="section section--ink2">
-    <div class="container">
-      <div class="section-head blog-head">
-        <div>
-          <p class="eyebrow reveal">Blog AgroCarmo</p>
-          <h2 class="split" data-split>Dicas para cuidar <em class="serif-i gold-text">melhor</em></h2>
+  <!-- ============ 03 AQUARISMO ============ -->
+  <section class="sec aqua">
+    <div class="wrap">
+      <SecHead num="03" label="Aquarismo">Tudo para cuidar e embelezar o seu <span class="accent">mundo subaquático.</span></SecHead>
+      <div class="feature feature--rev">
+        <figure class="fig feature__fig aqua__fig">
+          <div class="fig__img rv-img" style="aspect-ratio:9/16">
+            <div><video data-autoplay muted loop playsinline preload="none" poster="/video/aquarismo-poster.jpg" width="400" height="712" aria-label="Aquários com peixes ornamentais na seção de aquarismo da AgroCarmo"><source src="/video/aquarismo-agrocarmo.mp4" type="video/mp4" /></video></div>
+          </div>
+          <figcaption><span>Fig. 03 — Seção de aquarismo</span><span>Vídeo</span></figcaption>
+        </figure>
+        <div class="feature__txt">
+          <p class="lede rv">Na AgroCarmo, você encontra tudo para cuidar e embelezar seu mundo subaquático.</p>
+          <ul class="ticks rv" style="--d:.1s">
+            {aquarismo.map(([t, d]) => <li><span><strong>{t}</strong>: {d}</span></li>)}
+          </ul>
+          <p class="aqua__note rv" style="--d:.15s">Visite nossa seção de aquarismo e descubra o melhor para o seu aquário.</p>
+          <div class="btns rv" style="--d:.2s">
+            <a class="btn btn-gold" href="/aquarismo/">Conhecer o aquarismo <Icon name="arrowUR" class="ico go" /></a>
+            <a class="btn btn-line" href={waLink("Olá! Gostaria de informações sobre peixes e aquários na AgroCarmo.")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Consultar peixes</a>
+          </div>
         </div>
-        <a href="/blog/" class="link-arrow reveal">Ver todos os artigos <Icon name="arrow" /></a>
       </div>
-      <div class="grid-3">
+    </div>
+  </section>
+
+  <!-- ============ 04 PARA TODOS OS BICHOS ============ -->
+  <section class="sec paper">
+    <div class="wrap">
+      <SecHead num="04" label="Loja" lede="Do pote de ração do cachorro à semente do papagaio e à mangueira do quintal.">
+        Para todos os bichos, <span class="accent">do sofá ao pasto.</span>
+      </SecHead>
+      <div class="trio">
+        <a class="trio__item rv" href="/pet-shop/">
+          <div class="fig__img trio__img"><Img name="acessorios-pet-shop-ceilandia" alt="Caminhas, roupinhas e acessórios no pet shop AgroCarmo" sizes="(max-width: 900px) 92vw, 33vw" /></div>
+          <p class="mono-num">A</p>
+          <h3>Pet shop</h3>
+          <p>Rações das melhores marcas, petiscos, caminhas, roupinhas, coleiras, areia e higiene para cães e gatos.</p>
+          <span class="tlink">Ver pet shop <Icon name="arrowUR" /></span>
+        </a>
+        <a class="trio__item rv" style="--d:.08s" href="/aves-e-papagaios/">
+          <div class="fig__img trio__img trio__img--type"><span>Papagaios<br />Calopsitas<br />Periquitos<br />Canários</span><Icon name="bird" /></div>
+          <p class="mono-num">B</p>
+          <h3>Aves e papagaios</h3>
+          <p>Rações, misturas de sementes, petiscos e acessórios para papagaios, calopsitas e pássaros.</p>
+          <span class="tlink">Ver aves <Icon name="arrowUR" /></span>
+        </a>
+        <a class="trio__item rv" style="--d:.16s" href="/agropecuaria/">
+          <div class="fig__img trio__img"><Img name="racoes-pet-shop-ceilandia" alt="Corredor de rações na AgroCarmo em Ceilândia" sizes="(max-width: 900px) 92vw, 33vw" /></div>
+          <p class="mono-num">C</p>
+          <h3>Agropecuária</h3>
+          <p>Rações para cavalos e animais de criação, jardinagem, mangueiras, ferramentas e artigos para chácara.</p>
+          <span class="tlink">Ver agropecuária <Icon name="arrowUR" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Myths num="05" />
+  <Gallery num="06" />
+
+  <!-- ============ 07 BLOG ============ -->
+  <section class="sec ink2">
+    <div class="wrap">
+      <SecHead num="07" label="Blog">
+        Dicas de quem cuida de bicho <span class="accent">todos os dias.</span>
+        <a slot="after" class="tlink" href="/blog/">Todos os artigos <Icon name="arrowUR" /></a>
+      </SecHead>
+      <div class="bgrid">
         {posts.map((p, i) => <BlogCard post={p} i={i} />)}
       </div>
     </div>
   </section>
 
-  <Faq cream />
-  <Location />
+  <Faq light num="08" />
+  <Location num="09" />
 </Base>

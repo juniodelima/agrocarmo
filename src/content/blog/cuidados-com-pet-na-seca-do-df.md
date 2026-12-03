@@ -68,6 +68,6 @@ Nesses casos, leve o pet para a sombra, ofereça água, molhe as patas e a barri
 
 ## E os animais de criação?
 
-Galinhas, cavalos e outros animais também sofrem na seca. Garanta **sombra e água fresca em abundância**, limpe os bebedouros com frequência e ofereça ração adequada para manter a imunidade. Temos tudo isso na nossa [agropecuária em Ceilândia](/agropecuaria/).
+Cavalos, aves e outros animais também sofrem na seca. Garanta **sombra e água fresca em abundância**, limpe os bebedouros com frequência e ofereça ração adequada para manter a imunidade. Temos tudo isso na nossa [agropecuária em Ceilândia](/agropecuaria/).
 
-Precisando de bebedouros, ração úmida, hidratante para o pelo ou um banho refrescante para o seu pet? A AgroCarmo fica no Sol Nascente, pertinho de você.
+Precisando de bebedouros, ração úmida, hidratante para o pelo ou um banho refrescante para o seu pet? A AgroCarmo fica em Ceilândia Norte, pertinho de você.

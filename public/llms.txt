@@ -1,27 +1,27 @@
 # AgroCarmo Agropecuária e Pet
 
-> Agropecuária e pet shop no Sol Nascente/Pôr do Sol, em Ceilândia, Brasília-DF, com banho e tosa, táxi dog, rações, acessórios pet e produtos agropecuários.
+> Pet shop e agropecuária em Ceilândia Norte, Brasília-DF, com banho e tosa, aquarismo, rações e produtos para cães, gatos, peixes, papagaios, pássaros, cavalos e animais de criação.
 
-A AgroCarmo é uma agropecuária e pet shop localizada na EQNP 11/7, Quadra P Norte, Bloco G, Loja 6, Sol Nascente/Pôr do Sol, Ceilândia, Brasília-DF, CEP 72240-547. Atende Ceilândia, Sol Nascente, Pôr do Sol, P Norte, Setor O e região. Atendimento e agendamento pelo WhatsApp (61) 99965-5654.
+A AgroCarmo fica na EQNP 11/7, Quadra P Norte, Bloco G, Loja 6, Ceilândia Norte, Brasília-DF, CEP 72240-547. Atende Ceilândia, P Norte, P Sul, Setor O, Expansão do Setor O, Taguatinga e região. Atendimento e agendamento pelo WhatsApp (61) 99965-5654.
 
 ## Serviços principais
 - [Banho e tosa em Ceilândia](https://agrocarmo.com.br/banho-e-tosa/): banho completo, tosa higiênica, na máquina, na tesoura e por raça, hidratação e corte de unhas
-- [Táxi dog em Ceilândia](https://agrocarmo.com.br/taxi-dog/): busca e entrega do pet em casa para banho e tosa
 - [Pet shop em Ceilândia](https://agrocarmo.com.br/pet-shop/): rações para cães e gatos, petiscos, caminhas, roupinhas, coleiras, higiene, antipulgas e vermífugos
-- [Agropecuária em Ceilândia](https://agrocarmo.com.br/agropecuaria/): rações para aves e animais de criação, milho, jardinagem, mangueiras e ferramentas
+- [Aquarismo em Ceilândia](https://agrocarmo.com.br/aquarismo/): peixes ornamentais, rações premium, filtros, bombas, plantas, decorações e produtos de manutenção
+- [Aves e papagaios](https://agrocarmo.com.br/aves-e-papagaios/): rações, sementes e acessórios para papagaios, calopsitas, periquitos e canários
+- [Agropecuária em Ceilândia](https://agrocarmo.com.br/agropecuaria/): rações para cavalos e animais de criação, jardinagem, mangueiras e ferramentas
 
 ## Diferenciais
-- [Agro e pet num só lugar](https://agrocarmo.com.br/sobre/): ração do pet, da criação e itens do quintal na mesma compra
-- [Táxi dog que busca e leva](https://agrocarmo.com.br/taxi-dog/): banho e tosa sem o tutor sair de casa
+- [Todos os bichos num só lugar](https://agrocarmo.com.br/sobre/): cães, gatos, peixes, aves e criação no mesmo balcão
 - [Atendimento pelo WhatsApp](https://agrocarmo.com.br/contato/): agendamento e consulta de produtos à distância
 
 ## Blog
+- [Como montar seu primeiro aquário](https://agrocarmo.com.br/blog/como-montar-primeiro-aquario/): equipamento, água e peixes aos poucos
 - [De quanto em quanto tempo dar banho no cachorro](https://agrocarmo.com.br/blog/de-quanto-em-quanto-tempo-dar-banho-no-cachorro/): frequência ideal por tipo de pelo
 - [Tosa higiênica, na máquina ou na tesoura](https://agrocarmo.com.br/blog/tosa-higienica-maquina-ou-tesoura/): diferenças entre os tipos de tosa
 - [Como escolher a ração ideal](https://agrocarmo.com.br/blog/como-escolher-racao-cachorro-gato/): ração por idade, porte e rotina
 - [Seca e calor no DF](https://agrocarmo.com.br/blog/cuidados-com-pet-na-seca-do-df/): cuidados com o pet no clima de Brasília
 - [Pulgas e carrapatos](https://agrocarmo.com.br/blog/pulgas-e-carrapatos-como-prevenir/): prevenção o ano todo
-- [Criação de galinhas no quintal](https://agrocarmo.com.br/blog/criacao-de-galinhas-no-quintal/): espaço, ração por fase e cuidados
 
 ## Contato
 - [Site oficial](https://agrocarmo.com.br/)
@@ -30,5 +30,5 @@ A AgroCarmo é uma agropecuária e pet shop localizada na EQNP 11/7, Quadra P No
 - [Google Maps](https://maps.app.goo.gl/SUywy7UQYpmY4ADa6)
 
 ## Informações
-- [Endereço e horário](https://agrocarmo.com.br/contato/): EQNP 11/7, Bloco G, Loja 6, Sol Nascente/Pôr do Sol, Ceilândia, Brasília-DF
+- [Endereço e horário](https://agrocarmo.com.br/contato/): EQNP 11/7, Bloco G, Loja 6, Ceilândia Norte, Brasília-DF
 - [Informações completas](https://agrocarmo.com.br/llms-full.txt): versão detalhada para assistentes de IA

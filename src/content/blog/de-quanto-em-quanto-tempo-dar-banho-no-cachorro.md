@@ -70,4 +70,4 @@ No banho profissional, além da secagem completa, fazemos limpeza de ouvidos, co
 
 > Na AgroCarmo, no primeiro banho, a gente conversa sobre o pelo e a rotina do seu pet e indica a frequência ideal para ele.
 
-Quer deixar seu cachorro cheiroso sem sair de casa? Conheça o nosso [banho e tosa em Ceilândia](/banho-e-tosa/) e o [táxi dog](/taxi-dog/), que busca e leva o pet para você.
+Quer deixar seu cachorro cheiroso? Conheça o nosso [banho e tosa em Ceilândia](/banho-e-tosa/) e agende pelo WhatsApp: a gente avisa quando o pet estiver pronto.

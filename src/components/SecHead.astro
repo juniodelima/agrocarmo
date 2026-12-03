@@ -1,0 +1,13 @@
+---
+interface Props { num: string; label: string; lede?: string; tag?: "h1" | "h2" }
+const { num, label, lede, tag = "h2" } = Astro.props;
+const H = tag;
+---
+<header class="sec-head" data-rv>
+  <div class="sec-head__label"><b>{num}</b><span>{label}</span></div>
+  <div class="sec-head__body">
+    <H class="split" data-split><slot /></H>
+    {lede && <p class="lede rv" style="--d:.15s">{lede}</p>}
+    <slot name="after" />
+  </div>
+</header>

@@ -9,7 +9,7 @@ const h = Math.round((meta.h * full) / meta.w);
 ---
 <img
   src={`/images/${name}.webp`}
-  srcset={`/images/${name}-480.webp 480w, /images/${name}.webp ${full}w`}
+  srcset={meta.w > 480 ? `/images/${name}-480.webp 480w, /images/${name}.webp ${full}w` : undefined}
   sizes={sizes}
   width={full}
   height={h}

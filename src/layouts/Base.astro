@@ -19,6 +19,8 @@ interface Props {
   publishedAt?: Date;
   updatedAt?: Date;
   preload?: string;
+  preloadSrcset?: string;
+  preloadSizes?: string;
 }
 const {
   title,
@@ -31,6 +33,8 @@ const {
   publishedAt,
   updatedAt,
   preload,
+  preloadSrcset,
+  preloadSizes,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -39,7 +43,7 @@ const graph = {
   "@context": "https://schema.org",
   "@graph": [businessSchema(), websiteSchema(), ...schema],
 };
-const V = "20261203";
+const V = "20261203b";
 ---
 <!doctype html>
 <html lang="pt-BR" class="no-js">
@@ -81,14 +85,13 @@ const V = "20261203";
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Blog AgroCarmo" href="/blog/rss.xml" />
-    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+    {preload && <link rel="preload" as="image" href={preload} imagesrcset={preloadSrcset} imagesizes={preloadSizes} fetchpriority="high" />}
 
     <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <div class="progress" aria-hidden="true"><span></span></div>
     <Header />
     <main id="conteudo">
       <slot />

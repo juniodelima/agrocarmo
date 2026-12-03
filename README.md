@@ -1,6 +1,8 @@
 # Site AgroCarmo · Agropecuária e Pet
 
-Site institucional da AgroCarmo (Ceilândia, Sol Nascente/Pôr do Sol, Brasília-DF), com 16 páginas estáticas: home, 4 páginas de serviço, sobre, contato, blog com 6 artigos, privacidade e 404.
+Site institucional da AgroCarmo (Ceilândia Norte, Brasília-DF), com 17 páginas estáticas: home, 5 páginas de serviço (banho e tosa, pet shop, aquarismo, aves e papagaios, agropecuária), sobre, contato, blog com 6 artigos, privacidade e 404.
+
+Visual editorial: fontes Archivo (largura variável) e IBM Plex Mono, paleta preto-oliva, dourado e creme.
 
 Feito em **Astro 7**: cada página é gerada como HTML pronto, com o conteúdo e o schema já dentro do arquivo. Isso é o melhor cenário para o Google e para as IAs (ChatGPT, Claude, Perplexity), que leem o HTML sem executar JavaScript.
 
@@ -48,6 +50,8 @@ python -I scripts/processar_imagens.py "C:/caminho/das/fotos"
 - [ ] **Formas de pagamento** (FAQ e schema dizem Pix, dinheiro, débito e crédito)
 - [ ] **E-mail** de contato (opcional; vazio não aparece)
 - [ ] Lista de **marcas e produtos da agropecuária** (rações de criação disponíveis, se vende para cavalos/bois etc.)
+- [ ] Confirmar a **lista de produtos para aves e papagaios** (página `/aves-e-papagaios/` ainda sem foto própria)
+- [ ] **Google Meu Negócio**: o Google mostra o bairro como "Sol Nascente/Pôr do Sol"; o site usa "Ceilândia Norte". Alinhar o endereço do perfil com o do site (NAP igual em todo lugar)
 - [ ] **Depoimentos reais** de clientes. Não inventamos avaliações: isso é proibido pelo Google e pode derrubar o perfil
 - [ ] Logo em alta resolução (PNG/SVG). A atual foi extraída de uma imagem pequena
 

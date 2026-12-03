@@ -3,6 +3,8 @@ export const CATEGORIAS = {
   "saude-e-cuidados": "Saúde e Cuidados",
   alimentacao: "Alimentação",
   agropecuaria: "Agropecuária",
+  aquarismo: "Aquarismo",
+  aves: "Aves",
 } as const;
 
 export function tempoLeitura(texto: string) {

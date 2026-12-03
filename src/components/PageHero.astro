@@ -1,31 +1,40 @@
 ---
 import Img from "./Img.astro";
-interface Props { crumbs: { name: string; href: string }[]; eyebrow: string; title: string; titleAccent?: string; lead: string; image?: string; imageAlt?: string }
-const { crumbs, eyebrow, title, titleAccent, lead, image, imageAlt = "" } = Astro.props;
+import { SITE } from "../data/site";
+interface Props { crumbs: { name: string; href: string }[]; num?: string; label: string; lede: string; image?: string; imageAlt?: string; caption?: string; video?: string; poster?: string }
+const { crumbs, num = "00", label, lede, image, imageAlt = "", caption, video, poster } = Astro.props;
 ---
-<section class="phero grain">
-  <svg class="furrows" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-    {[0, 1, 2, 3, 4, 5].map((i) => (
-      <path d={`M-40 ${380 + i * 46} C 360 ${300 + i * 40}, 900 ${520 + i * 18}, 1480 ${330 + i * 50}`} style={`--i:${i}`} pathLength="1" />
-    ))}
-  </svg>
-  <div class="container phero__in">
-    <div class="phero__txt">
-      <ol class="crumbs reveal">
+<section class="phero">
+  <div class="wrap">
+    <div class="phero__bar">
+      <ol class="crumbs">
         {crumbs.map((c, i) => (
           <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>
         ))}
       </ol>
-      <p class="eyebrow reveal" style="--d:.08s">{eyebrow}</p>
-      <h1 class="split" data-split>{title} {titleAccent && <em class="serif-i gold-text">{titleAccent}</em>}</h1>
-      <p class="lead reveal" style="--d:.3s">{lead}</p>
-      <div class="reveal" style="--d:.42s"><slot /></div>
+      <span class="mono phero__loc">Ceilândia Norte · DF</span>
     </div>
-    {image && (
-      <div class="phero__img reveal-scale" style="--d:.2s">
-        <div class="photo" data-parallax="0.08"><Img name={image} alt={imageAlt} eager sizes="(max-width: 900px) 90vw, 460px" /></div>
-        <div class="phero__ring" aria-hidden="true"></div>
+    <div class={`phero__grid ${image || video ? "" : "phero__grid--solo"}`}>
+      <div class="phero__txt">
+        <p class="sec-head__label phero__label"><b>{num}</b><span>{label}</span></p>
+        <h1 class="split" data-split data-split-now><slot name="title" /></h1>
+        <p class="lede rv" style="--d:.35s">{lede}</p>
+        <div class="rv" style="--d:.45s"><slot /></div>
       </div>
-    )}
+      {(image || video) && (
+        <figure class="fig phero__fig">
+          <div class="fig__img rv-img" data-rv-now>
+            <div>
+              {video ? (
+                <video data-autoplay muted loop playsinline preload="metadata" poster={poster} width="400" height="712"><source src={video} type="video/mp4" /></video>
+              ) : (
+                <Img name={image!} alt={imageAlt} eager sizes="(max-width: 900px) 92vw, 480px" />
+              )}
+            </div>
+          </div>
+          <figcaption><span>{caption ?? imageAlt}</span><span>{SITE.coordenadas}</span></figcaption>
+        </figure>
+      )}
+    </div>
   </div>
 </section>

@@ -10,7 +10,7 @@ const blog = defineCollection({
     description: z.string().max(150),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
-    category: z.enum(["banho-e-tosa", "saude-e-cuidados", "alimentacao", "agropecuaria"]),
+    category: z.enum(["banho-e-tosa", "saude-e-cuidados", "alimentacao", "agropecuaria", "aquarismo", "aves"]),
     cover: z.string(),
     coverAlt: z.string(),
     tags: z.array(z.string()).default([]),

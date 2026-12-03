@@ -1,18 +1,16 @@
 ---
 import { FAQ_GERAL } from "../data/site";
-interface Props { items?: { p: string; r: string }[]; title?: string; eyebrow?: string; cream?: boolean }
-const { items = FAQ_GERAL, title = "Perguntas frequentes", eyebrow = "Tire suas dúvidas", cream = false } = Astro.props;
+import SecHead from "./SecHead.astro";
+interface Props { items?: { p: string; r: string }[]; title?: string; num?: string; light?: boolean }
+const { items = FAQ_GERAL, title = "Perguntas frequentes", num = "08", light = false } = Astro.props;
 ---
-<section class={`section ${cream ? "section--cream" : ""}`} id="perguntas">
-  <div class="container-narrow">
-    <div class="section-head center">
-      <p class="eyebrow reveal">{eyebrow}</p>
-      <h2 class="split" data-split>{title}</h2>
-    </div>
+<section class={`sec ${light ? "light" : ""}`} id="perguntas">
+  <div class="wrap">
+    <SecHead num={num} label="Dúvidas">{title}</SecHead>
     <div class="faq">
       {items.map((f, i) => (
-        <details class="faq__item reveal" style={`--d:${i * 0.06}s`} name="faq">
-          <summary><h3>{f.p}</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+        <details class="faq__item rv" style={`--d:${i * 0.04}s`} name="faq">
+          <summary><span class="mono-num">{String(i + 1).padStart(2, "0")}</span><h3>{f.p}</h3><span class="faq__x" aria-hidden="true"></span></summary>
           <div class="faq__a"><p>{f.r}</p></div>
         </details>
       ))}

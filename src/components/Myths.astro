@@ -1,37 +1,36 @@
 ---
-const cards = [
-  { q: "Cachorro precisa tomar banho toda semana.", v: false, a: "Depende do pelo e da rotina. Na maioria dos cães, banho a cada 7 a 15 dias é o ideal. Banho demais tira a oleosidade natural da pele." },
-  { q: "Tosar o pet no calor ajuda a refrescar.", v: true, a: "Uma tosa bem feita, sem raspar até a pele, ajuda na ventilação. Em raças de subpelo (como samoieda e husky) não se raspa: o pelo também protege do sol." },
-  { q: "Gato não precisa de cuidado com os pelos.", v: false, a: "Gatos se lambem, mas escovar ajuda a evitar bolas de pelo, principalmente nos de pelo longo e na época de troca." },
-  { q: "Ração de qualidade rende mais e pode sair mais barata.", v: true, a: "Rações premium têm mais nutrientes por grama, então o pet come menos e aproveita melhor. Na conta do mês, a diferença costuma ser menor do que parece." },
-  { q: "Galinha caipira de quintal vive só de resto de comida.", v: false, a: "Resto de comida não equilibra a dieta. Uma ração própria para a fase da ave (pintinho, crescimento ou postura) faz toda a diferença na saúde e nos ovos." },
-  { q: "Antipulgas é só para quando aparece pulga.", v: false, a: "A prevenção deve ser contínua. Quando a pulga aparece no pet, a casa já tem ovos e larvas. Converse com o veterinário sobre o melhor produto." },
+import SecHead from "./SecHead.astro";
+interface Props { num?: string }
+const { num = "05" } = Astro.props;
+const itens = [
+  { q: "Cachorro precisa tomar banho toda semana.", v: false, a: "Depende do pelo e da rotina. Para a maioria dos cães, a cada 7 a 15 dias é o ideal. Banho demais tira a oleosidade natural da pele." },
+  { q: "Tosar o pet no calor ajuda a refrescar.", v: true, a: "Uma tosa bem feita, sem raspar até a pele, ajuda na ventilação. Raças de subpelo, como samoieda e husky, não devem ser raspadas: o pelo protege do sol." },
+  { q: "Peixe de aquário come quanto quiser.", v: false, a: "Excesso de ração é a causa número um de água turva e doenças. O ideal é oferecer pouco, o que os peixes comem em 2 ou 3 minutos." },
+  { q: "Papagaio vive só de semente de girassol.", v: false, a: "Girassol tem muita gordura. Papagaios precisam de dieta variada, com ração extrusada própria, frutas e legumes adequados." },
+  { q: "Ração de qualidade rende mais e pode sair mais barata.", v: true, a: "Rações premium têm mais nutrientes por grama: o pet come menos e aproveita melhor. Na conta do mês, a diferença costuma ser menor do que parece." },
+  { q: "Aquário novo pode receber os peixes no mesmo dia.", v: false, a: "A água precisa amadurecer. O recomendado é ligar o filtro, usar condicionador e esperar alguns dias, colocando os peixes aos poucos." },
 ];
 ---
-<section class="section section--cream myths" id="mitos">
-  <div class="container">
-    <div class="section-head center">
-      <p class="eyebrow reveal">Mito ou verdade?</p>
-      <h2 class="split" data-split>O que todo mundo acredita... e o que é de verdade</h2>
-      <p class="lead reveal" style="--d:.2s">Toque nos cards para revelar a resposta. Será que você acerta todas?</p>
-      <p class="myths__count reveal" style="--d:.3s" aria-live="polite"><span data-myth-count>0</span> de {cards.length} revelados</p>
-    </div>
-    <div class="myths__grid" data-myths>
-      {cards.map((c, i) => (
-        <button class="myth reveal" style={`--d:${(i % 3) * 0.08}s`} aria-pressed="false" data-myth>
-          <span class="myth__inner">
-            <span class="myth__face myth__front">
-              <span class="myth__n">#{String(i + 1).padStart(2, "0")}</span>
-              <span class="myth__q">"{c.q}"</span>
-              <span class="myth__hint">Mito ou verdade? Toque para virar</span>
-            </span>
-            <span class={`myth__face myth__back ${c.v ? "is-true" : "is-false"}`}>
-              <span class="myth__tag">{c.v ? "Verdade" : "Mito"}</span>
-              <span class="myth__a">{c.a}</span>
-            </span>
-          </span>
-        </button>
+<section class="sec light" id="mitos">
+  <div class="wrap">
+    <SecHead num={num} label="Mito ou verdade" lede="Seis coisas que a gente ouve no balcão toda semana. Toque em cada uma para ver a resposta.">
+      O que todo mundo acredita, <span class="accent">e o que é de verdade.</span>
+      <p slot="after" class="myths__count mono rv" aria-live="polite"><span data-myth-count>0</span>/{itens.length} respondidas</p>
+    </SecHead>
+    <ol class="myths" data-myths>
+      {itens.map((m, i) => (
+        <li class="myth rv" style={`--d:${i * 0.05}s`}>
+          <button class="myth__q" aria-expanded="false" data-myth>
+            <span class="mono-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="myth__txt">“{m.q}”</span>
+            <span class="myth__cta mono">Mito ou verdade?</span>
+          </button>
+          <div class="myth__a" hidden>
+            <span class={`myth__stamp ${m.v ? "is-true" : "is-false"}`}>{m.v ? "Verdade" : "Mito"}</span>
+            <p>{m.a}</p>
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>

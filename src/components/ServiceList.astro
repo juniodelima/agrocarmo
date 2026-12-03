@@ -1,0 +1,19 @@
+---
+import { SERVICOS } from "../data/site";
+import Icon from "./Icon.astro";
+import Img from "./Img.astro";
+---
+<ol class="svl" data-svl>
+  {SERVICOS.map((s, i) => (
+    <li class="svl__row rv" style={`--d:${i * 0.05}s`}>
+      <a href={s.href} data-img={s.imagem ? `/images/${s.imagem}-480.webp` : ""}>
+        <span class="mono-num svl__n">{String(i + 1).padStart(2, "0")}</span>
+        <span class="svl__t">{s.titulo}</span>
+        <span class="svl__d">{s.curto}</span>
+        <span class="svl__go"><Icon name="arrowUR" /></span>
+        {s.imagem && <span class="svl__thumb"><Img name={s.imagem} alt="" sizes="120px" /></span>}
+      </a>
+    </li>
+  ))}
+</ol>
+<div class="svl__float" data-svl-float aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="220" height="275" /></div>

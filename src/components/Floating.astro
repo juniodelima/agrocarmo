@@ -2,12 +2,5 @@
 import { waLink } from "../data/site";
 import Icon from "./Icon.astro";
 ---
-<a class="fab-wa" href={waLink()} target="_blank" rel="noopener" aria-label="Falar com a AgroCarmo no WhatsApp">
-  <span class="fab-wa__pulse" aria-hidden="true"></span>
-  <Icon name="whatsapp" />
-  <span class="fab-wa__tip">Fale com a gente</span>
-</a>
-<button class="fab-top" data-totop aria-label="Voltar ao topo">
-  <svg class="fab-top__ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="100" /></svg>
-  <Icon name="arrowUp" />
-</button>
+<a class="fab-wa" href={waLink()} target="_blank" rel="noopener" aria-label="Falar com a AgroCarmo no WhatsApp"><Icon name="whatsapp" /></a>
+<button class="fab-top" data-totop aria-label="Voltar ao topo"><Icon name="arrowUp" /></button>

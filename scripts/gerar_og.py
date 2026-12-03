@@ -1,41 +1,51 @@
-"""Gera public/og-image.jpg (1200x630) da AgroCarmo."""
+"""Gera public/og-image.jpg (1200x630) da AgroCarmo: fachada à direita, texto editorial à esquerda."""
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = "C:/Windows/Fonts/"
 W, H = 1200, 630
-bg = Image.new("RGB", (W, H), (11, 17, 13))
-# brilho dourado
-glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse([700, -300, 1500, 500], fill=90)
-glow = glow.filter(ImageFilter.GaussianBlur(120))
-bg.paste(Image.new("RGB", (W, H), (217, 180, 90)), (0, 0), glow)
+INK, CREAM, GOLD, LOW = (11, 17, 13), (244, 238, 223), (212, 174, 85), (150, 150, 140)
+bg = Image.new("RGB", (W, H), INK)
 d = ImageDraw.Draw(bg)
-# sulcos
-for i in range(6):
-    y = 470 + i * 26
-    d.arc([-300, y - 200, 900, y + 200], 200, 340, fill=(60, 52, 30), width=2)
-# foto do samoieda à direita, recortada com cantos arredondados
-ph = Image.open(os.path.join(ROOT, "public/images/samoieda-banho-e-tosa-ceilandia.webp")).convert("RGB")
-pw, phh = 400, 530
-ph = ph.resize((pw, int(ph.height * pw / ph.width)))
-ph = ph.crop((0, 0, pw, phh))
-m = Image.new("L", (pw, phh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pw - 1, phh - 1], 36, fill=255)
-d.rounded_rectangle([745, 45, 755 + pw, 55 + phh], 40, outline=(217, 180, 90), width=2)
-bg.paste(ph, (760, 50), m)
-em = Image.open(os.path.join(ROOT, "public/logo-agrocarmo.png")).convert("RGBA"); em.thumbnail((120, 120))
-bg.paste(em, (70, 60), em)
-fb = ImageFont.truetype(F + "segoeuib.ttf", 64)
-ft = ImageFont.truetype(F + "segoeuib.ttf", 17)
-fh = ImageFont.truetype(F + "georgiab.ttf", 50)
-fs = ImageFont.truetype(F + "segoeui.ttf", 26)
-d.text((205, 70), "AGRO", font=fb, fill=(226, 190, 100))
-d.text((205 + d.textlength("AGRO ", font=fb), 70), "CARMO", font=fb, fill=(241, 237, 228))
-d.text((208, 148), "A G R O P E C U Á R I A   E   P E T", font=ft, fill=(217, 180, 90))
-y = 260
-for line in ["Pet shop, banho e tosa", "e agropecuária em", "Ceilândia-DF"]:
-    d.text((70, y), line, font=fh, fill=(246, 240, 227) if line != "Ceilândia-DF" else (226, 190, 100)); y += 62
-d.text((70, 470), "Táxi dog · Rações · Sol Nascente", font=fs, fill=(200, 196, 186))
-d.rounded_rectangle([70, 525, 400, 580], 28, fill=(37, 211, 102))
-d.text((100, 535), "(61) 99965-5654", font=ImageFont.truetype(F + "segoeuib.ttf", 28), fill="white")
+
+# foto da fachada, recorte vertical à direita
+ph = Image.open(os.path.join(ROOT, "public/images/fachada-agrocarmo-ceilandia-norte.webp")).convert("RGB")
+pw, phh = 470, 630
+r = max(pw / ph.width, phh / ph.height)
+ph = ph.resize((int(ph.width * r) + 1, int(ph.height * r) + 1), Image.LANCZOS)
+left = (ph.width - pw) // 2
+ph = ph.crop((left, 0, left + pw, phh))
+bg.paste(ph, (W - pw, 0))
+d.line([(W - pw - 1, 0), (W - pw - 1, H)], fill=GOLD, width=2)
+
+def font(name, size):
+    try:
+        return ImageFont.truetype(F + name, size)
+    except OSError:
+        return ImageFont.truetype(F + "arialbd.ttf", size)
+
+mono = font("consola.ttf", 17)
+big = font("ariblk.ttf", 54)
+sub = font("arial.ttf", 24)
+logo = font("ariblk.ttf", 30)
+
+em = Image.open(os.path.join(ROOT, "public/logo-agrocarmo.png")).convert("RGBA"); em.thumbnail((64, 64))
+bg.paste(em, (60, 52), em)
+d.text((138, 60), "AGRO", font=logo, fill=GOLD)
+d.text((138 + d.textlength("AGRO ", font=logo), 60), "CARMO", font=logo, fill=CREAM)
+d.text((140, 98), "AGROPECUÁRIA E PET", font=mono, fill=LOW)
+
+d.line([(60, 150), (W - pw - 60, 150)], fill=(60, 58, 40), width=1)
+d.text((60, 166), "CEILÂNDIA NORTE · BRASÍLIA-DF", font=mono, fill=GOLD)
+
+y = 222
+for txt, col in [("Pet shop e", CREAM), ("agropecuária", CREAM), ("em Ceilândia", GOLD)]:
+    d.text((58, y), txt, font=big, fill=col); y += 64
+d.text((60, 432), "Cães, gatos, peixes, papagaios e mais.", font=sub, fill=(205, 200, 188))
+d.text((60, 466), "Banho e tosa · Aquarismo · Rações · Agro", font=sub, fill=(205, 200, 188))
+
+d.rectangle([60, 530, 330, 582], fill=(37, 211, 102))
+d.text((84, 543), "(61) 99965-5654", font=font("arialbd.ttf", 24), fill=(6, 33, 15))
+d.text((350, 548), "@agro_carmo", font=mono, fill=LOW)
 bg.save(os.path.join(ROOT, "public/og-image.jpg"), quality=85, optimize=True, progressive=True)
 print("OK", os.path.getsize(os.path.join(ROOT, "public/og-image.jpg")) // 1024, "KB")
