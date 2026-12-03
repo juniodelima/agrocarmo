@@ -1,0 +1,20 @@
+---
+import { SERVICOS } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { current: string }
+const { current } = Astro.props;
+const outros = SERVICOS.filter((s) => s.slug !== current);
+---
+<section class="section--tight">
+  <div class="container">
+    <p class="eyebrow reveal">Conheça também</p>
+    <div class="other-svcs">
+      {outros.map((s, i) => (
+        <a href={s.href} class="other-svc card spot reveal" style={`--d:${i * 0.08}s`}>
+          <span class="ico-badge"><Icon name={s.icone} /></span>
+          <div><h3>{s.titulo}</h3><p>em Ceilândia</p></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

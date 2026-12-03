@@ -1,0 +1,31 @@
+---
+import Img from "./Img.astro";
+interface Props { crumbs: { name: string; href: string }[]; eyebrow: string; title: string; titleAccent?: string; lead: string; image?: string; imageAlt?: string }
+const { crumbs, eyebrow, title, titleAccent, lead, image, imageAlt = "" } = Astro.props;
+---
+<section class="phero grain">
+  <svg class="furrows" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+    {[0, 1, 2, 3, 4, 5].map((i) => (
+      <path d={`M-40 ${380 + i * 46} C 360 ${300 + i * 40}, 900 ${520 + i * 18}, 1480 ${330 + i * 50}`} style={`--i:${i}`} pathLength="1" />
+    ))}
+  </svg>
+  <div class="container phero__in">
+    <div class="phero__txt">
+      <ol class="crumbs reveal">
+        {crumbs.map((c, i) => (
+          <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>
+        ))}
+      </ol>
+      <p class="eyebrow reveal" style="--d:.08s">{eyebrow}</p>
+      <h1 class="split" data-split>{title} {titleAccent && <em class="serif-i gold-text">{titleAccent}</em>}</h1>
+      <p class="lead reveal" style="--d:.3s">{lead}</p>
+      <div class="reveal" style="--d:.42s"><slot /></div>
+    </div>
+    {image && (
+      <div class="phero__img reveal-scale" style="--d:.2s">
+        <div class="photo" data-parallax="0.08"><Img name={image} alt={imageAlt} eager sizes="(max-width: 900px) 90vw, 460px" /></div>
+        <div class="phero__ring" aria-hidden="true"></div>
+      </div>
+    )}
+  </div>
+</section>

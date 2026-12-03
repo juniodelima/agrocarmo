@@ -1,0 +1,14 @@
+{
+  "name": "AgroCarmo Agropecuária e Pet",
+  "short_name": "AgroCarmo",
+  "description": "Agropecuária e pet shop em Ceilândia-DF: banho e tosa, táxi dog, rações e acessórios.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b110d",
+  "theme_color": "#0b110d",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

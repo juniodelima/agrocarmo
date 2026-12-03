@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Location from "../components/Location.astro";
+import Faq from "../components/Faq.astro";
+import { SITE, waLink, FAQ_GERAL } from "../data/site";
+import { breadcrumbSchema } from "../lib/schema";
+
+const crumbs = [{ name: "Início", href: "/" }, { name: "Contato", href: "/contato/" }];
+---
+<Base
+  title="Contato e Endereço | AgroCarmo Ceilândia"
+  description="Fale com a AgroCarmo: WhatsApp (61) 99965-5654. EQNP 11/7, Bloco G, Loja 6, Sol Nascente, Ceilândia-DF. Veja horário e como chegar."
+  schema={[breadcrumbSchema(crumbs), { "@type": "ContactPage", name: "Contato AgroCarmo", url: `${SITE.url}/contato/` }]}
+>
+  <PageHero crumbs={crumbs} eyebrow="Fale com a gente" title="Contato e" titleAccent="como chegar" lead="O jeito mais rápido de falar com a AgroCarmo é pelo WhatsApp. Agende banho e tosa, peça o táxi dog ou consulte produtos.">
+    <div class="btn-row">
+      <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> {SITE.telefoneExibicao}</a>
+      <a class="btn btn-ghost" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Abrir no Google Maps</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:start">
+      <form class="cform glass reveal" data-wa-form data-wa={SITE.whatsapp}>
+        <h2>Mande sua mensagem</h2>
+        <p style="color:var(--text-dim)">Preencha e enviamos tudo prontinho para o nosso WhatsApp.</p>
+        <div class="field-row">
+          <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" required autocomplete="name" /></div>
+          <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(61) 9...." /></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-assunto">Assunto</label>
+            <select id="f-assunto" name="assunto">
+              <option>Agendar banho e tosa</option>
+              <option>Táxi dog</option>
+              <option>Consultar produto do pet shop</option>
+              <option>Consultar produto da agropecuária</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-pet">Pet (raça e porte)</label><input id="f-pet" name="pet" placeholder="Ex.: shih tzu, pequeno" /></div>
+        </div>
+        <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="Conte como podemos ajudar"></textarea></div>
+        <button class="btn btn-wa" type="submit"><Icon name="whatsapp" /> Enviar pelo WhatsApp</button>
+        <p class="cform__note">Seus dados vão direto para o nosso WhatsApp. Não guardamos nada no site.</p>
+      </form>
+      <div class="reveal" style="--d:.1s">
+        <p class="eyebrow">Canais oficiais</p>
+        <div class="other-svcs" style="grid-template-columns:1fr">
+          <a class="other-svc card spot" href={waLink()} target="_blank" rel="noopener"><span class="ico-badge"><Icon name="whatsapp" /></span><div><h3>WhatsApp</h3><p>{SITE.telefoneExibicao}</p></div></a>
+          <a class="other-svc card spot" href={`tel:+${SITE.whatsapp}`}><span class="ico-badge"><Icon name="phone" /></span><div><h3>Telefone</h3><p>{SITE.telefoneExibicao}</p></div></a>
+          <a class="other-svc card spot" href={`https://www.instagram.com/${SITE.instagram}/`} target="_blank" rel="noopener"><span class="ico-badge"><Icon name="instagram" /></span><div><h3>Instagram</h3><p>@{SITE.instagram}</p></div></a>
+          {SITE.email && <a class="other-svc card spot" href={`mailto:${SITE.email}`}><span class="ico-badge"><Icon name="chat" /></span><div><h3>E-mail</h3><p>{SITE.email}</p></div></a>}
+          <a class="other-svc card spot" href={SITE.mapsLink} target="_blank" rel="noopener"><span class="ico-badge"><Icon name="google" /></span><div><h3>Google Maps</h3><p>Rotas e avaliações</p></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Location />
+  <Faq items={FAQ_GERAL} cream />
+</Base>

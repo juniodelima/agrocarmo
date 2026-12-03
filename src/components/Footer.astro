@@ -1,0 +1,61 @@
+---
+import { SITE, NAV, SERVICOS, waLink, enderecoCompleto } from "../data/site";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+const safe = `https://transparencyreport.google.com/safe-browsing/search?url=${encodeURIComponent(SITE.url + "/")}&hl=pt_BR`;
+---
+<footer class="ftr grain">
+  <div class="ftr__cta container">
+    <div class="ftr__cta-box reveal">
+      <div>
+        <p class="eyebrow">Ceilândia · Sol Nascente · Pôr do Sol</p>
+        <p class="ftr__cta-title">Seu pet merece um <em class="serif-i gold-text">dia de cuidado.</em></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-wa" href={waLink("Olá! Vim pelo site da AgroCarmo e quero agendar um banho e tosa.")} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Agendar no WhatsApp</a>
+        <a class="btn btn-ghost" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Como chegar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <Logo size="lg" />
+      <p>Agropecuária e pet shop no coração do Sol Nascente, em Ceilândia. Banho e tosa, táxi dog, rações e tudo para o campo e para o seu pet.</p>
+      <div class="ftr__social">
+        <a href={`https://www.instagram.com/${SITE.instagram}/`} target="_blank" rel="noopener" aria-label="Instagram da AgroCarmo"><Icon name="instagram" /></a>
+        <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp da AgroCarmo"><Icon name="whatsapp" /></a>
+        <a href={SITE.mapsLink} target="_blank" rel="noopener" aria-label="AgroCarmo no Google Maps"><Icon name="pin" /></a>
+      </div>
+    </div>
+    <nav aria-label="Serviços">
+      <p class="ftr__h">Serviços</p>
+      <ul>{SERVICOS.map((s) => <li><a href={s.href}>{s.titulo} em Ceilândia</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Institucional">
+      <p class="ftr__h">AgroCarmo</p>
+      <ul>
+        {NAV.filter((n) => ["/sobre/", "/blog/", "/contato/"].includes(n.href)).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="ftr__h">Visite a loja</p>
+      <address>
+        <p>{enderecoCompleto}</p>
+        <p><a class="ftr__tel" href={`tel:+${SITE.whatsapp}`}>{SITE.telefoneExibicao}</a></p>
+        {SITE.horarios.map((h) => <p class="ftr__hr">{h.dias}: {h.abre.replace(":00", "h")} às {h.fecha.replace(":00", "h")}</p>)}
+      </address>
+    </div>
+  </div>
+
+  <div class="container ftr__bottom">
+    <p><span data-today></span> · AgroCarmo · Agropecuária e Pet</p>
+    <p>© Todos os direitos reservados.</p>
+    <a class="ftr__safe" href={safe} target="_blank" rel="noopener noreferrer" title="Verificar a segurança do site no Google Safe Browsing">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="#3ECB6A" aria-hidden="true"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+      Site Seguro
+    </a>
+  </div>
+  <div class="ftr__giant" aria-hidden="true">AGROCARMO</div>
+</footer>

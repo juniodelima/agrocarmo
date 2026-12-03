@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import Location from "../components/Location.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { breadcrumbSchema } from "../lib/schema";
+import { SITE } from "../data/site";
+
+const crumbs = [{ name: "Início", href: "/" }, { name: "Sobre", href: "/sobre/" }];
+const valores = [
+  { i: "heart", t: "Carinho", d: "Cada pet é tratado como se fosse da nossa família. Sem pressa, sem grito, com paciência." },
+  { i: "shield", t: "Confiança", d: "Indicamos só o que o seu animal precisa, com honestidade, do produto ao serviço." },
+  { i: "sprout", t: "Raiz no campo", d: "Somos agropecuária de coração e entendemos a rotina de quem cria e planta." },
+  { i: "pin", t: "Orgulho de Ceilândia", d: "Somos do Sol Nascente e trabalhamos para atender bem os nossos vizinhos." },
+];
+---
+<Base
+  title="Sobre a AgroCarmo | Agropecuária e Pet em Ceilândia"
+  description="Conheça a AgroCarmo, agropecuária e pet shop do Sol Nascente, em Ceilândia-DF. Cuidado com o seu pet, com a sua criação e com a sua terra."
+  schema={[breadcrumbSchema(crumbs), { "@type": "AboutPage", name: "Sobre a AgroCarmo", url: `${SITE.url}/sobre/` }]}
+  preload="/images/lhasa-banho-tosa-natal-ceilandia-480.webp"
+>
+  <PageHero crumbs={crumbs} eyebrow="Nossa história" title="Gente do campo que" titleAccent="ama bicho" lead="A AgroCarmo é a agropecuária e pet shop do Sol Nascente, em Ceilândia. Um lugar feito para cuidar de quem você ama: do cachorro da família às galinhas do quintal." image="lhasa-banho-tosa-natal-ceilandia" imageAlt="Lhasa apso feliz com laço de Natal na AgroCarmo" />
+
+  <section class="section section--cream">
+    <div class="container split-media">
+      <div class="photo reveal-clip" style="aspect-ratio:4/3"><Img name="fachada-agrocarmo-sol-nascente-ceilandia" alt="Fachada da AgroCarmo Agropecuária e Pet, em Ceilândia" sizes="(max-width: 900px) 90vw, 45vw" /></div>
+      <div>
+        <p class="eyebrow reveal">Quem somos</p>
+        <h2 class="split" data-split>Uma loja de bairro com <em class="serif-i gold-text">alma de fazenda</em></h2>
+        <p class="reveal">O nome AgroCarmo carrega o que somos: raiz no campo e carinho de família. Nossa logo reúne o boi, o cavalo, o cachorro e o gato sobre a terra plantada, porque é exatamente isso que a gente cuida todos os dias.</p>
+        <p class="reveal">Aqui no Sol Nascente, muita gente tem um cachorro no sofá e um galinheiro no fundo do quintal. Por isso juntamos as duas coisas num endereço só: pet shop com banho e tosa, táxi dog e uma agropecuária completa para o dia a dia.</p>
+        <p class="reveal">Mais do que vender, queremos ser o lugar de confiança do bairro: onde você tira dúvidas, recebe uma indicação honesta e sabe que o seu pet vai ser bem tratado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow reveal">No que acreditamos</p>
+        <h2 class="split" data-split>Nossos <em class="serif-i gold-text">valores</em></h2>
+      </div>
+      <div class="feature-grid">
+        {valores.map((v, i) => (
+          <div class="card feature spot reveal" style={`--d:${i * 0.08}s`}>
+            <span class="ico-badge"><Icon name={v.i} /></span>
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Venha conhecer a" accent="AgroCarmo" text="Passe na loja, traga seu pet e tome um café com a gente. Ou chame no WhatsApp." />
+  <Location />
+</Base>

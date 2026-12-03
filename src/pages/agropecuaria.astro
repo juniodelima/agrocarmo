@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import OtherServices from "../components/OtherServices.astro";
+import AreaServed from "../components/AreaServed.astro";
+import { waLink } from "../data/site";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../lib/schema";
+
+const crumbs = [{ name: "Início", href: "/" }, { name: "Agropecuária", href: "/agropecuaria/" }];
+const faq = [
+  { p: "A AgroCarmo vende ração para galinhas?", r: "Sim. Temos rações para aves nas diferentes fases (inicial, crescimento e postura), além de milho e outros grãos. Consulte as opções disponíveis pelo WhatsApp." },
+  { p: "Vocês têm ração para cavalos, bois ou porcos?", r: "Trabalhamos com rações para animais de criação. Como a disponibilidade varia, chame no WhatsApp (61) 99965-5654 e informe o animal e a quantidade." },
+  { p: "Tem produtos de jardinagem?", r: "Sim. Temos itens para jardinagem e para o quintal, como mangueiras, ferramentas e outros artigos. Consulte pelo WhatsApp." },
+  { p: "Onde encontrar uma agropecuária no Sol Nascente?", r: "A AgroCarmo fica na EQNP 11/7, Bloco G, Loja 6, no Sol Nascente/Pôr do Sol, em Ceilândia. Fácil acesso para quem vem de Ceilândia, P Norte e Setor O." },
+];
+const cats = [
+  { i: "bird", t: "Aves e galinhas", d: "Rações para pintinhos, frangos e galinhas poedeiras, milho e complementos." },
+  { i: "wheat", t: "Grãos e rações de criação", d: "Rações e grãos para animais de criação. Consulte a disponibilidade." },
+  { i: "sprout", t: "Jardinagem e sementes", d: "Itens para a horta, o jardim e o quintal da sua casa ou chácara." },
+  { i: "tool", t: "Mangueiras e ferramentas", d: "Mangueiras, enroladores e ferramentas para o dia a dia no campo e no quintal." },
+  { i: "shield", t: "Produtos veterinários", d: "Produtos de uso comum para a saúde dos animais. Siga sempre a orientação do veterinário." },
+  { i: "home", t: "Artigos para chácara", d: "Comedouros, bebedouros e utensílios para quem cria no quintal ou na chácara." },
+];
+---
+<Base
+  title="Agropecuária em Ceilândia e Sol Nascente | AgroCarmo"
+  description="Agropecuária em Ceilândia: ração para galinhas e animais de criação, milho, jardinagem, mangueiras e ferramentas. No Sol Nascente/Pôr do Sol."
+  image="/images/fachada-agrocarmo-sol-nascente-ceilandia.webp"
+  imageAlt="Fachada da AgroCarmo Agropecuária e Pet no Sol Nascente"
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: "Agropecuária em Ceilândia", serviceType: "Loja de produtos agropecuários", description: "Rações para aves e animais de criação, milho e grãos, jardinagem, mangueiras, ferramentas e produtos veterinários de uso comum em Ceilândia, Brasília-DF.", href: "/agropecuaria/" }),
+    faqSchema(faq),
+  ]}
+  preload="/images/fachada-agrocarmo-sol-nascente-ceilandia-480.webp"
+>
+  <PageHero crumbs={crumbs} eyebrow="Agropecuária · Sol Nascente, Ceilândia" title="Agropecuária em Ceilândia" titleAccent="para o quintal e a chácara" lead="Ração para as galinhas, milho, jardinagem, mangueiras e ferramentas. Tudo o que você precisa para cuidar da criação e da terra, sem precisar ir longe." image="fachada-agrocarmo-sol-nascente-ceilandia" imageAlt="Fachada da loja AgroCarmo, agropecuária e pet shop no Sol Nascente">
+    <div class="btn-row">
+      <a class="btn btn-gold" href={waLink("Olá! Gostaria de consultar produtos da agropecuária AgroCarmo.")} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Consultar produtos</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">O que você encontra</p>
+        <h2 class="split" data-split>Do galinheiro <em class="serif-i gold-text">à horta</em></h2>
+        <p class="lead reveal">Ceilândia tem muito quintal produtivo, galinheiro e chácara por perto. A AgroCarmo existe para abastecer quem cuida da terra e dos bichos, com atendimento de quem entende.</p>
+      </div>
+      <div class="feature-grid">
+        {cats.map((f, i) => (
+          <div class="card feature spot reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="ico-badge"><Icon name={f.i} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container split-media">
+      <div class="photo reveal-clip" style="aspect-ratio:4/3"><Img name="fachada-agrocarmo-sol-nascente-ceilandia" alt="Loja AgroCarmo com produtos agropecuários na calçada, em Ceilândia" sizes="(max-width: 900px) 90vw, 45vw" /></div>
+      <div>
+        <p class="eyebrow reveal">Agro e pet num só lugar</p>
+        <h2 class="split" data-split>Uma compra, <em class="serif-i gold-text">tudo resolvido</em></h2>
+        <p class="reveal">Na mesma visita você leva a ração das galinhas, o milho, a mangueira nova para o quintal e ainda a ração e o petisco do cachorro. E, se quiser, deixa o pet no banho enquanto faz as compras.</p>
+        <ul class="check-list reveal">
+          <li>Atendimento de quem conhece a rotina do campo e do quintal</li>
+          <li>Orientação na escolha da ração para cada fase da criação</li>
+          <li>Pertinho de casa para quem mora no Sol Nascente e região</li>
+        </ul>
+        <p class="reveal" style="margin-top:24px"><a class="link-arrow" href="/blog/criacao-de-galinhas-no-quintal/">Guia: criação de galinhas no quintal <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><AreaServed title="Agropecuária perto de você" text="Atendemos produtores, chacareiros e famílias com quintal em toda a região de Ceilândia." /></div>
+  </section>
+
+  <Faq items={faq} title="Dúvidas sobre a agropecuária" />
+  <CtaBand title="Precisa de ração ou de" accent="algum item para o campo?" text="Mande a lista pelo WhatsApp e já separamos para você." msg="Olá! Gostaria de consultar estes produtos da agropecuária:" button="Mandar minha lista" />
+  <OtherServices current="agropecuaria" />
+</Base>

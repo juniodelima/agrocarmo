@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+import { breadcrumbSchema } from "../lib/schema";
+const crumbs = [{ name: "Início", href: "/" }, { name: "Política de privacidade", href: "/politica-de-privacidade/" }];
+---
+<Base title="Política de Privacidade | AgroCarmo" description="Como a AgroCarmo trata seus dados neste site. Transparência e respeito à LGPD." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Transparência" title="Política de" titleAccent="privacidade" lead="Respeitamos seus dados. Aqui explicamos, de forma simples, o que acontece com as informações que você compartilha com a AgroCarmo." />
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>Quais dados coletamos</h2>
+      <p>Este site não possui cadastro nem armazena dados pessoais em banco de dados. Quando você usa o formulário de contato, as informações (nome, telefone e mensagem) são montadas no seu próprio navegador e enviadas diretamente para o nosso WhatsApp, apenas se você confirmar o envio.</p>
+      <h2>Como usamos as informações</h2>
+      <p>Usamos os dados que você nos envia pelo WhatsApp somente para responder ao seu contato, agendar serviços e informar sobre produtos. Não vendemos nem compartilhamos seus dados com terceiros.</p>
+      <h2>Serviços de terceiros</h2>
+      <p>O mapa da página é fornecido pelo Google Maps, que possui sua própria política de privacidade. Os links para WhatsApp e Instagram levam a plataformas externas, também com políticas próprias.</p>
+      <h2>Seus direitos (LGPD)</h2>
+      <p>Você pode pedir a qualquer momento a exclusão das conversas e dados que nos enviou. Basta solicitar pelo WhatsApp <a href={`https://wa.me/${SITE.whatsapp}`}>{SITE.telefoneExibicao}</a>.</p>
+      <p><em>Última atualização: dezembro de 2026.</em></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,42 @@
+---
+import { NAV, SITE, waLink } from "../data/site";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+<header class="hdr" data-header>
+  <div class="container hdr__in">
+    <a href="/" class="hdr__logo" aria-label="AgroCarmo, página inicial">
+      <Logo />
+    </a>
+    <nav class="hdr__nav" aria-label="Menu principal">
+      <ul>
+        {NAV.slice(1).map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-gold hdr__cta" href={waLink()} target="_blank" rel="noopener" data-magnetic>
+      <Icon name="whatsapp" /> <span>Agendar</span>
+    </a>
+    <button class="hdr__burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mnav" id="menu-mobile" data-mnav aria-hidden="true">
+  <div class="mnav__bg"></div>
+  <nav class="mnav__in" aria-label="Menu mobile">
+    <ul>
+      {NAV.map((n, i) => (
+        <li style={`--i:${i}`}><a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+    <div class="mnav__foot" style={`--i:${NAV.length}`}>
+      <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> {SITE.telefoneExibicao}</a>
+      <a class="mnav__ig" href={`https://www.instagram.com/${SITE.instagram}/`} target="_blank" rel="noopener"><Icon name="instagram" /> @{SITE.instagram}</a>
+    </div>
+  </nav>
+</div>

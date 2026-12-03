@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { SERVICOS } from "../data/site";
+---
+<Base title="Página não encontrada | AgroCarmo" description="Essa página fugiu do quintal. Volte para o início da AgroCarmo." noindex>
+  <section class="phero grain" style="min-height:90svh;display:flex;align-items:center">
+    <div class="container" style="text-align:center;position:relative;z-index:2">
+      <p class="eyebrow">Erro 404</p>
+      <h1>Ops, essa página <em class="serif-i gold-text">fugiu do quintal</em></h1>
+      <p class="lead" style="margin:0 auto 34px">O endereço que você procurou não existe ou mudou de lugar. Que tal começar por aqui?</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-gold" href="/"><Icon name="home" /> Voltar ao início</a>
+        {SERVICOS.slice(0, 2).map((s) => <a class="btn btn-ghost" href={s.href}>{s.titulo}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

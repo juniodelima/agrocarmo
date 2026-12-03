@@ -1,0 +1,35 @@
+---
+import { SITE, waLink, enderecoCompleto } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { heading?: "h1" | "h2" }
+const { heading = "h2" } = Astro.props;
+const H = heading;
+---
+<section class="section loc" id="localizacao">
+  <div class="container loc__grid">
+    <div class="loc__info">
+      <p class="eyebrow reveal">Onde estamos</p>
+      <H class="split" data-split>Pertinho de você, no <em class="serif-i gold-text">Sol Nascente</em></H>
+      <p class="lead reveal" style="--d:.2s">Estamos na EQNP 11/7, em Ceilândia, com acesso fácil para quem vem do Sol Nascente, Pôr do Sol, P Norte e Setor O.</p>
+      <ul class="loc__list">
+        <li class="reveal"><span class="ico-badge"><Icon name="pin" /></span><div><strong>Endereço</strong><span>{enderecoCompleto}</span></div></li>
+        <li class="reveal" style="--d:.06s"><span class="ico-badge"><Icon name="clock" /></span><div><strong>Horário <span class="open-pill" data-open-status data-hours={JSON.stringify(SITE.horarios)}></span></strong>{SITE.horarios.map((h) => <span>{h.dias}: {h.abre.replace(":00", "h")} às {h.fecha.replace(":00", "h")}</span>)}</div></li>
+        <li class="reveal" style="--d:.12s"><span class="ico-badge"><Icon name="whatsapp" /></span><div><strong>WhatsApp e telefone</strong><a href={waLink()} target="_blank" rel="noopener">{SITE.telefoneExibicao}</a></div></li>
+        <li class="reveal" style="--d:.18s"><span class="ico-badge"><Icon name="instagram" /></span><div><strong>Instagram</strong><a href={`https://www.instagram.com/${SITE.instagram}/`} target="_blank" rel="noopener">@{SITE.instagram}</a></div></li>
+      </ul>
+      <div class="btn-row reveal" style="--d:.2s">
+        <a class="btn btn-gold" href={SITE.mapsLink} target="_blank" rel="noopener" data-magnetic><Icon name="pin" /> Traçar rota</a>
+        <a class="btn btn-ghost" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="loc__map reveal-scale">
+      <div class="loc__frame" data-map data-src={SITE.mapsEmbed}>
+        <button class="loc__load" data-map-load>
+          <span class="loc__pin"><Icon name="pin" /></span>
+          <span>Ver a AgroCarmo no mapa</span>
+          <small>Toque para carregar o Google Maps</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

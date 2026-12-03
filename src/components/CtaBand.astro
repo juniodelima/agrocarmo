@@ -1,0 +1,18 @@
+---
+import { waLink } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { title: string; accent: string; text: string; msg?: string; button?: string }
+const { title, accent, text, msg, button = "Falar no WhatsApp" } = Astro.props;
+---
+<section class="section--tight">
+  <div class="container">
+    <div class="ctaband reveal-scale grain">
+      <div class="ctaband__glow" aria-hidden="true"></div>
+      <div class="ctaband__txt">
+        <p class="ctaband__title">{title} <em class="serif-i gold-text">{accent}</em></p>
+        <p>{text}</p>
+      </div>
+      <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> {button}</a>
+    </div>
+  </div>
+</section>

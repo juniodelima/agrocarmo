@@ -1,0 +1,107 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import OtherServices from "../components/OtherServices.astro";
+import { waLink } from "../data/site";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../lib/schema";
+
+const crumbs = [{ name: "Início", href: "/" }, { name: "Pet Shop", href: "/pet-shop/" }];
+const faq = [
+  { p: "Quais marcas de ração a AgroCarmo vende?", r: "Trabalhamos com marcas reconhecidas de ração para cães e gatos, das linhas econômicas às premium, como Pedigree, Premier, GranPlus e Capitão Dog, entre outras. Consulte a disponibilidade pelo WhatsApp." },
+  { p: "Vocês vendem ração a granel?", r: "Consulte pelo WhatsApp quais rações estão disponíveis a granel no momento." },
+  { p: "Tem antipulgas e vermífugo?", r: "Sim, temos antipulgas, carrapaticidas e vermífugos de uso comum. Para escolher o produto e a dose certa, siga sempre a orientação do médico-veterinário do seu pet." },
+  { p: "Posso encomendar um produto que não tem na loja?", r: "Pode. Chame no WhatsApp com o nome do produto que verificamos a possibilidade de encomenda." },
+];
+const cats = [
+  { i: "bone", t: "Rações para cães", d: "Filhote, adulto e sênior, de pequeno a grande porte, nas linhas econômica, premium e super premium." },
+  { i: "cat", t: "Tudo para gatos", d: "Rações, sachês, areia sanitária, arranhadores e brinquedos para o seu felino." },
+  { i: "heart", t: "Petiscos e sachês", d: "Bifinhos, ossinhos e petiscos para recompensar e agradar no dia a dia." },
+  { i: "home", t: "Caminhas e roupinhas", d: "Caminhas, almofadas, casinhas e roupinhas para todas as estações." },
+  { i: "paw", t: "Coleiras e brinquedos", d: "Coleiras, guias, peitorais, comedouros, bebedouros e brinquedos." },
+  { i: "shield", t: "Higiene e saúde", d: "Shampoos, tapetes higiênicos, antipulgas, vermífugos e cuidados de uso diário." },
+];
+---
+<Base
+  title="Pet Shop em Ceilândia | Rações e Acessórios | AgroCarmo"
+  description="Pet shop em Ceilândia com rações para cães e gatos, petiscos, caminhas, roupinhas, coleiras e antipulgas. No Sol Nascente. Chame no WhatsApp."
+  image="/images/racoes-pet-shop-ceilandia.webp"
+  imageAlt="Rações Pedigree, Premier e GranPlus nas prateleiras do pet shop AgroCarmo"
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: "Pet shop em Ceilândia", serviceType: "Venda de rações e acessórios para animais de estimação", description: "Rações para cães e gatos, petiscos, caminhas, roupinhas, coleiras, brinquedos, higiene, antipulgas e vermífugos em Ceilândia, Brasília-DF.", href: "/pet-shop/" }),
+    faqSchema(faq),
+  ]}
+  preload="/images/racoes-pet-shop-ceilandia-480.webp"
+>
+  <PageHero crumbs={crumbs} eyebrow="Pet shop · Sol Nascente, Ceilândia" title="Pet shop em Ceilândia com" titleAccent="tudo o que seu pet ama" lead="Rações das melhores marcas, petiscos, caminhas, roupinhas, coleiras e produtos de higiene para cães e gatos, pertinho da sua casa." image="racoes-pet-shop-ceilandia" imageAlt="Corredor de rações para cães e gatos no pet shop AgroCarmo em Ceilândia">
+    <div class="btn-row">
+      <a class="btn btn-gold" href={waLink("Olá! Gostaria de consultar um produto no pet shop da AgroCarmo.")} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Consultar produto</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">Nossas prateleiras</p>
+        <h2 class="split" data-split>Do pote de ração <em class="serif-i gold-text">à caminha</em></h2>
+        <p class="lead reveal">Organizamos a loja para você achar rápido o que precisa e sair com tudo resolvido numa compra só.</p>
+      </div>
+      <div class="feature-grid">
+        {cats.map((f, i) => (
+          <div class="card feature spot reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="ico-badge"><Icon name={f.i} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container split-media">
+      <div style="display:flex;gap:18px;align-items:flex-end">
+        <div class="video-card reveal-scale">
+          <video data-autoplay muted loop playsinline preload="none" poster="/video/racoes-poster.jpg" width="360" height="640" aria-label="Pilha de rações Capitão Dog no pet shop AgroCarmo">
+            <source src="/video/racoes-agrocarmo.mp4" type="video/mp4" />
+          </video>
+          <span class="video-card__tag glass">Estoque sempre abastecido</span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Ração certa, pet saudável</p>
+        <h2 class="split" data-split>Ajudamos você a <em class="serif-i gold-text">escolher</em></h2>
+        <p class="reveal">Filhote, adulto, castrado, sênior, porte pequeno ou grande: cada fase pede uma ração diferente. Conte para a gente a idade, o porte e a rotina do seu pet que indicamos as opções que cabem no seu bolso.</p>
+        <ul class="pill-list reveal">
+          <li>Pedigree</li><li>Premier</li><li>GranPlus</li><li>Capitão Dog</li><li>e muito mais</li>
+        </ul>
+        <p class="reveal" style="margin-top:24px"><a class="link-arrow" href="/blog/como-escolher-racao-cachorro-gato/">Guia: como escolher a ração ideal <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-media rev">
+      <div class="photo reveal-clip"><Img name="acessorios-pet-shop-ceilandia" alt="Caminhas, roupinhas, coleiras e produtos de higiene no pet shop AgroCarmo" sizes="(max-width: 900px) 90vw, 45vw" /></div>
+      <div>
+        <p class="eyebrow reveal">Acessórios</p>
+        <h2 class="split" data-split>Conforto e estilo <em class="serif-i gold-text">para todos os dias</em></h2>
+        <p class="lead reveal">Caminhas macias, roupinhas para o frio das noites de Brasília, coleiras, guias, brinquedos e tudo para a higiene do seu pet.</p>
+        <ul class="check-list reveal">
+          <li>Caminhas, almofadas e casinhas de vários tamanhos</li>
+          <li>Roupinhas e acessórios para cães e gatos</li>
+          <li>Coleiras, peitorais, guias e plaquinhas</li>
+          <li>Tapetes higiênicos, shampoos e areia sanitária</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Dúvidas sobre o pet shop" cream />
+  <CtaBand title="Procurando algum produto" accent="específico?" text="Mande o nome ou a foto pelo WhatsApp que a gente confere se tem na loja." msg="Olá! Gostaria de saber se vocês têm este produto:" button="Perguntar no WhatsApp" />
+  <OtherServices current="pet-shop" />
+</Base>

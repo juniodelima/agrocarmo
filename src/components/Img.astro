@@ -1,0 +1,24 @@
+---
+import imgs from "../data/imagens.json";
+interface Props { name: string; alt: string; sizes?: string; eager?: boolean; class?: string; style?: string; group?: string }
+const { name, alt, sizes = "(max-width: 720px) 100vw, 50vw", eager = false, class: cls, style, group } = Astro.props;
+const meta = (imgs as Record<string, { w: number; h: number }>)[name];
+if (!meta) throw new Error(`Imagem não encontrada: ${name}`);
+const full = Math.min(meta.w, 1440);
+const h = Math.round((meta.h * full) / meta.w);
+---
+<img
+  src={`/images/${name}.webp`}
+  srcset={`/images/${name}-480.webp 480w, /images/${name}.webp ${full}w`}
+  sizes={sizes}
+  width={full}
+  height={h}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : undefined}
+  decoding={eager ? "sync" : "async"}
+  class={cls}
+  style={style}
+  data-lb-group={group}
+  data-lb-src={group ? `/images/${name}.webp` : undefined}
+/>
