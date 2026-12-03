@@ -1,38 +1,31 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import SecHead from "../components/SecHead.astro";
 import Icon from "../components/Icon.astro";
 import Img from "../components/Img.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
 import OtherServices from "../components/OtherServices.astro";
+import AreaServed from "../components/AreaServed.astro";
 import Gallery from "../components/Gallery.astro";
-import { SITE, waLink } from "../data/site";
+import { waLink } from "../data/site";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../lib/schema";
 
 const crumbs = [{ name: "Início", href: "/" }, { name: "Banho e Tosa", href: "/banho-e-tosa/" }];
-const msg = "Olá! Quero agendar um banho e tosa na AgroCarmo.";
 const faq = [
   { p: "Quanto tempo demora o banho e tosa?", r: "Em média de 1h30 a 3 horas, dependendo do porte, do tipo de pelo e do serviço escolhido. Avisamos pelo WhatsApp quando o pet estiver pronto." },
   { p: "De quanto em quanto tempo devo dar banho no meu cachorro?", r: "Para a maioria dos cães, a cada 7 a 15 dias. Pets de pelo longo ou que vivem no quintal podem precisar de banhos mais frequentes. No primeiro atendimento indicamos a rotina ideal para o seu pet." },
   { p: "Vocês fazem tosa de raça?", r: "Fazemos tosa higiênica, tosa na máquina, tosa na tesoura e acabamentos por raça, como shih tzu, lhasa apso, yorkshire, poodle e spitz. Conte o estilo que você quer na hora de agendar." },
   { p: "Vocês dão banho em gatos?", r: "Consulte pelo WhatsApp. Gatos têm uma rotina diferente e avaliamos cada caso para garantir o bem-estar do bichano." },
-  { p: "Quanto custa o banho e tosa em Ceilândia na AgroCarmo?", r: `O valor depende do porte, do tamanho do pelo e do tipo de tosa. Chame no WhatsApp ${SITE.telefoneExibicao}, informe a raça e o porte do pet e passamos o orçamento na hora.` },
+  { p: "Quanto custa o banho e tosa em Ceilândia na AgroCarmo?", r: "O valor depende do porte, do tamanho do pelo e do tipo de tosa. Chame no WhatsApp (61) 99965-5654, informe a raça e o porte do pet e passamos o orçamento na hora." },
 ];
-const incluso = [
-  { t: "Banho completo", d: "Shampoo e condicionador adequados ao tipo de pelo, limpeza de ouvidos e secagem cuidadosa." },
-  { t: "Tosa do seu jeito", d: "Higiênica, na máquina, na tesoura ou por raça. Você escolhe o estilo, a gente capricha." },
-  { t: "Hidratação de pelos", d: "Para pelos ressecados, embaraçados ou sem brilho, especialmente na seca do DF." },
-  { t: "Unhas e patinhas", d: "Corte de unhas e cuidado com a região entre os dedinhos para o pet andar confortável." },
-  { t: "Paciência de verdade", d: "Respeitamos o tempo de cada pet, principalmente os medrosos, filhotes e idosos." },
-  { t: "Laço ou bandana", d: "Todo pet sai com um mimo: lacinho, bandana ou gravatinha para as fotos." },
-];
-const passos = [
-  ["Agende", "Chame no WhatsApp, diga a raça e o porte e escolha o horário."],
-  ["Traga o pet", "Na chegada, conversamos sobre o pelo, a pele e o jeitinho dele."],
-  ["Spa", "Banho, secagem, tosa e acabamento, sem pressa."],
-  ["Busque", "Avisamos pelo WhatsApp quando estiver pronto, cheiroso e de laço."],
+const features = [
+  { i: "drop", t: "Banho completo", d: "Shampoo e condicionador adequados ao tipo de pelo, limpeza de ouvidos e secagem cuidadosa." },
+  { i: "scissors", t: "Tosa do seu jeito", d: "Higiênica, na máquina, na tesoura ou por raça. Você escolhe o estilo, a gente capricha." },
+  { i: "sparkle", t: "Hidratação de pelos", d: "Para pelos ressecados, embaraçados ou sem brilho, especialmente na seca do DF." },
+  { i: "paw", t: "Unhas e patinhas", d: "Corte de unhas e cuidado com a região entre os dedinhos para o pet andar confortável." },
+  { i: "heart", t: "Paciência de verdade", d: "Respeitamos o tempo de cada pet, principalmente os medrosos, filhotes e idosos." },
+  { i: "bone", t: "Laço ou bandana", d: "Todo pet sai com um mimo: lacinho, bandana ou gravatinha para as fotos." },
 ];
 ---
 <Base
@@ -47,62 +40,60 @@ const passos = [
   ]}
   preload="/images/yorkshire-tosa-lacinho-agrocarmo-480.webp"
 >
-  <PageHero crumbs={crumbs} num="01" label="Banho e tosa" lede="Seu pet sai cheiroso, macio e feliz. Banho completo, tosa higiênica, na máquina, na tesoura ou por raça, com hora marcada e sem pressa." image="yorkshire-tosa-lacinho-agrocarmo" imageAlt="Yorkshire com lacinhos depois do banho e tosa na AgroCarmo em Ceilândia" caption="Yorkshire · tosa bebê com lacinho">
-    <Fragment slot="title">Banho e tosa em Ceilândia, <span class="accent">com capricho.</span></Fragment>
-    <div class="btns">
-      <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Agendar no WhatsApp</a>
-      <a class="btn btn-line" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Localização</a>
+  <PageHero crumbs={crumbs} eyebrow="Banho e tosa · Ceilândia Norte" title="Banho e tosa em Ceilândia," titleAccent="com carinho e capricho" lead="Seu pet sai cheiroso, macio e feliz. Banho completo, tosa higiênica, na máquina, na tesoura ou por raça, com hora marcada e muito carinho." image="yorkshire-tosa-lacinho-agrocarmo" imageAlt="Yorkshire com lacinhos depois do banho e tosa na AgroCarmo em Ceilândia">
+    <div class="btn-row">
+      <a class="btn btn-gold" href={waLink("Olá! Quero agendar um banho e tosa na AgroCarmo.")} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Agendar banho e tosa</a>
+      <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
     </div>
   </PageHero>
 
-  <section class="sec">
-    <div class="wrap">
-      <SecHead num="01" label="O que está incluso" lede="Antes de começar, conversamos sobre o pelo, a pele e o jeitinho do seu pet. Só então escolhemos os produtos e a tosa.">
-        Um dia de spa para o <span class="accent">seu melhor amigo.</span>
-      </SecHead>
-      <ol class="idx">
-        {incluso.map((f, i) => (
-          <li class="rv" style={`--d:${(i % 3) * 0.06}s`}><span class="mono-num">{String(i + 1).padStart(2, "0")}</span><h3>{f.t}</h3><p>{f.d}</p></li>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">O que está incluso</p>
+        <h2 class="split" data-split>Um dia de spa para o <em class="serif-i gold-text">seu melhor amigo</em></h2>
+        <p class="lead reveal">Cada pet é único. Por isso, antes de começar, conversamos sobre o pelo, a pele e o jeitinho dele, e só então escolhemos os produtos e o tipo de tosa.</p>
+      </div>
+      <div class="feature-grid">
+        {features.map((f, i) => (
+          <div class="card feature spot reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="ico-badge"><Icon name={f.i} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
         ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec light" id="tipos-de-tosa">
-    <div class="wrap">
-      <SecHead num="02" label="Tipos de tosa">Qual tosa é a <span class="accent">ideal</span> para o seu pet?</SecHead>
-      <div class="feature">
-        <figure class="fig feature__fig">
-          <div class="fig__img rv-img" style="aspect-ratio:4/5"><div><Img name="lhasa-banho-tosa-natal-ceilandia" alt="Lhasa apso feliz na mesa de tosa da AgroCarmo com laço de Natal" sizes="(max-width: 900px) 92vw, 520px" /></div></div>
-          <figcaption><span>Lhasa apso · tosa na tesoura</span></figcaption>
-        </figure>
-        <div class="feature__txt">
-          <dl class="spec rv">
-            <div><dt class="mono">Higiênica</dt><dd>Apara os pelos da barriga, das patinhas e das partes íntimas. Mantém o pet limpo entre uma tosa completa e outra.</dd></div>
-            <div><dt class="mono">Máquina</dt><dd>Pelo mais curto e uniforme. Prática, refrescante e muito procurada no calor de Brasília.</dd></div>
-            <div><dt class="mono">Tesoura</dt><dd>Acabamento natural e volumoso, para quem gosta do pet fofinho e com cara de filhote.</dd></div>
-            <div><dt class="mono">Da raça</dt><dd>Segue o padrão de raças como shih tzu, lhasa apso, yorkshire, poodle e spitz alemão.</dd></div>
-          </dl>
-          <p class="note rv" style="--d:.1s">Em raças de subpelo, como samoieda, husky e chow chow, <strong>não raspamos o pelo</strong>: ele protege do sol e do calor. Nesses casos fazemos banho, desembolo e acabamento.</p>
-          <a class="tlink rv" style="--d:.15s" href="/blog/tosa-higienica-maquina-ou-tesoura/">Guia completo sobre tipos de tosa <Icon name="arrowUR" /></a>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec sec--tight ink2">
-    <div class="wrap">
-      <SecHead num="03" label="Como funciona">Do agendamento ao <span class="accent">lacinho.</span></SecHead>
-      <ol class="steps">
-        {passos.map(([t, d], i) => (
-          <li class="rv" style={`--d:${i * 0.08}s`}><span class="mono-num">Passo {String(i + 1).padStart(2, "0")}</span><h3>{t}</h3><p>{d}</p></li>
-        ))}
-      </ol>
+  <section class="section section--cream" id="como-funciona">
+    <div class="container split-media">
+      <div class="photo reveal-clip"><Img name="lhasa-banho-tosa-natal-ceilandia" alt="Lhasa apso feliz na mesa de tosa da AgroCarmo com laço de Natal" sizes="(max-width: 900px) 90vw, 45vw" /></div>
+      <div>
+        <p class="eyebrow reveal">Tipos de tosa</p>
+        <h2 class="split" data-split>Qual tosa é a <em class="serif-i gold-text">ideal</em> para o seu pet?</h2>
+        <div class="prose-light reveal">
+          <p><strong>Tosa higiênica:</strong> apara os pelos da barriga, das patinhas e das partes íntimas. Mantém o pet limpo entre uma tosa completa e outra.</p>
+          <p><strong>Tosa na máquina:</strong> deixa o pelo mais curto e uniforme. É prática, refrescante e muito procurada no calor de Brasília.</p>
+          <p><strong>Tosa na tesoura:</strong> acabamento mais natural e volumoso, ideal para quem gosta do pet "fofinho" e com cara de filhote.</p>
+          <p><strong>Tosa da raça:</strong> segue o padrão estético de raças como shih tzu, lhasa apso, yorkshire, poodle e spitz alemão.</p>
+        </div>
+        <p class="reveal">Em raças de subpelo, como samoieda, husky e chow chow, <strong>não raspamos o pelo</strong>: ele protege do sol e do calor. Nesses casos fazemos banho, desembolo e acabamento.</p>
+        <a class="link-arrow reveal" href="/blog/tosa-higienica-maquina-ou-tesoura/">Leia o guia completo sobre tipos de tosa <Icon name="arrow" /></a>
+      </div>
     </div>
   </section>
 
-  <Gallery num="04" />
-  <Faq items={faq} title="Dúvidas sobre banho e tosa" num="05" light />
-  <CtaBand title="Bora deixar seu pet cheiroso?" text="Chame no WhatsApp, conte a raça e o porte do seu pet e garanta o melhor horário." msg={msg} button="Agendar agora" />
+  <Gallery title="Antes de ir embora, eles posam" lead="Alguns dos clientes que passaram pela nossa mesa de tosa. Toque nas fotos para ampliar." />
+
+  <section class="section section--ink2">
+    <div class="container split-media rev">
+      <div class="photo reveal-clip"><Img name="samoieda-banho-e-tosa-ceilandia" alt="Samoieda de gravatinha pronto para voltar para casa depois do banho" sizes="(max-width: 900px) 90vw, 45vw" /></div>
+      <AreaServed title="Banho e tosa perto de você" text="Atendemos tutores de toda a região de Ceilândia. Agende pelo WhatsApp e avisamos quando o seu pet estiver pronto." />
+    </div>
+  </section>
+
+  <Faq items={faq} title="Dúvidas sobre banho e tosa" />
+  <CtaBand title="Bora deixar seu pet" accent="cheiroso?" text="Chame no WhatsApp, conte a raça e o porte do seu pet e garanta o melhor horário." msg="Olá! Quero agendar um banho e tosa na AgroCarmo." button="Agendar agora" />
   <OtherServices current="banho-e-tosa" />
 </Base>

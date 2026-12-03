@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import SecHead from "../components/SecHead.astro";
 import Icon from "../components/Icon.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
@@ -13,12 +12,12 @@ const crumbs = [{ name: "Início", href: "/" }, { name: "Aves e Papagaios", href
 const msg = "Olá! Gostaria de consultar produtos para aves e papagaios na AgroCarmo.";
 const aves = ["Papagaios", "Calopsitas", "Periquitos", "Canários", "Agapornis", "Outros pássaros"];
 const cats = [
-  { t: "Rações extrusadas", d: "Ração completa e balanceada, a base da alimentação de papagaios e calopsitas." },
-  { t: "Misturas de sementes", d: "Misturas para periquitos, canários, calopsitas e outros pássaros." },
-  { t: "Petiscos e complementos", d: "Petiscos, farinhadas e complementos para variar a dieta." },
-  { t: "Comedouros e bebedouros", d: "Modelos para gaiola e viveiro, fáceis de limpar." },
-  { t: "Poleiros e brinquedos", d: "Para exercitar o bico e as patas e evitar o tédio." },
-  { t: "Higiene da gaiola", d: "Itens para manter a gaiola limpa e a ave saudável." },
+  { i: "bird", t: "Rações extrusadas", d: "Ração completa e balanceada, a base da alimentação de papagaios e calopsitas." },
+  { i: "wheat", t: "Misturas de sementes", d: "Misturas para periquitos, canários, calopsitas e outros pássaros." },
+  { i: "heart", t: "Petiscos e complementos", d: "Petiscos, farinhadas e complementos para variar a dieta." },
+  { i: "drop", t: "Comedouros e bebedouros", d: "Modelos para gaiola e viveiro, fáceis de limpar." },
+  { i: "sparkle", t: "Poleiros e brinquedos", d: "Para exercitar o bico e as patas e evitar o tédio." },
+  { i: "shield", t: "Higiene da gaiola", d: "Itens para manter a gaiola limpa e a ave saudável." },
 ];
 const faq = [
   { p: "O que papagaio pode comer?", r: "A base da alimentação deve ser uma ração extrusada própria para papagaios, complementada com frutas, legumes e verduras adequados. Semente de girassol só de vez em quando, porque tem muita gordura." },
@@ -35,51 +34,42 @@ const faq = [
     faqSchema(faq),
   ]}
 >
-  <PageHero crumbs={crumbs} num="04" label="Aves e papagaios" lede="Rações, misturas de sementes, petiscos e acessórios para papagaios, calopsitas, periquitos, canários e outros pássaros.">
-    <Fragment slot="title">Tudo para o seu <span class="accent">papagaio</span> e para os pássaros da casa.</Fragment>
-    <div class="btns">
-      <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Consultar produtos</a>
-      <a class="btn btn-line" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Localização</a>
+  <PageHero crumbs={crumbs} eyebrow="Aves e papagaios · Ceilândia Norte" title="Tudo para o seu" titleAccent="papagaio e seus pássaros" lead="Rações, misturas de sementes, petiscos e acessórios para papagaios, calopsitas, periquitos, canários e outras aves.">
+    <ul class="birds-list">{aves.map((a) => <li>{a}</li>)}</ul>
+    <div class="btn-row">
+      <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Consultar produtos</a>
+      <a class="btn btn-ghost" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Localização</a>
     </div>
   </PageHero>
 
-  <section class="sec sec--tight ink2">
-    <div class="wrap">
-      <ul class="birds" aria-label="Aves atendidas">
-        {aves.map((a, i) => <li class="rv" style={`--d:${i * 0.05}s`}><span class="mono-num">{String(i + 1).padStart(2, "0")}</span>{a}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <SecHead num="01" label="Na prateleira" lede="A disponibilidade de marcas e sabores muda com a reposição. Antes de vir, confirme pelo WhatsApp.">
-        Alimentação e conforto <span class="accent">para quem canta e fala.</span>
-      </SecHead>
-      <ol class="idx">
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">Na prateleira</p>
+        <h2 class="split" data-split>Alimentação e conforto <em class="serif-i gold-text">para quem canta e fala</em></h2>
+        <p class="lead reveal">A disponibilidade de marcas e sabores muda com a reposição. Antes de vir, confirme pelo WhatsApp.</p>
+      </div>
+      <div class="feature-grid">
         {cats.map((f, i) => (
-          <li class="rv" style={`--d:${(i % 3) * 0.06}s`}><span class="mono-num">{String(i + 1).padStart(2, "0")}</span><h3>{f.t}</h3><p>{f.d}</p></li>
+          <div class="card feature spot reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="ico-badge"><Icon name={f.i} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
         ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec light">
-    <div class="wrap">
-      <SecHead num="02" label="Dica do balcão">Papagaio não vive <span class="accent">só de girassol.</span></SecHead>
-      <div class="cols2">
-        <p class="lede rv">A semente de girassol é a preferida de muitos papagaios, mas tem gordura demais para ser a base da dieta. O ideal é uma ração extrusada própria para a espécie, com frutas, legumes e verduras adequados.</p>
-        <ul class="ticks rv" style="--d:.1s">
-          <li><span><strong>Base:</strong> ração extrusada da espécie.</span></li>
-          <li><span><strong>Complemento:</strong> frutas, legumes e verduras seguros.</span></li>
-          <li><span><strong>Agrado:</strong> sementes e petiscos com moderação.</span></li>
-          <li><span><strong>Água:</strong> fresca e trocada todos os dias.</span></li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <Faq items={faq} title="Dúvidas sobre aves" num="03" />
-  <CtaBand title="Qual é a sua ave?" text="Diga a espécie pelo WhatsApp e indicamos a ração e os acessórios certos." msg={msg} button="Consultar no WhatsApp" />
+  <section class="section section--cream">
+    <div class="container-narrow" style="text-align:center">
+      <p class="eyebrow reveal" style="justify-content:center">Dica do balcão</p>
+      <h2 class="split" data-split>Papagaio não vive <em class="serif-i gold-text">só de girassol</em></h2>
+      <p class="lead reveal" style="margin-inline:auto">A semente de girassol é a preferida de muitos papagaios, mas tem gordura demais para ser a base da dieta. O ideal é uma ração extrusada própria para a espécie, com frutas, legumes e verduras adequados, e água fresca todos os dias.</p>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Dúvidas sobre aves" />
+  <CtaBand title="Qual é a" accent="sua ave?" text="Diga a espécie pelo WhatsApp e indicamos a ração e os acessórios certos." msg={msg} button="Consultar no WhatsApp" />
   <OtherServices current="aves-e-papagaios" />
 </Base>

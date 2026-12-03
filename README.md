@@ -2,7 +2,7 @@
 
 Site institucional da AgroCarmo (Ceilândia Norte, Brasília-DF), com 17 páginas estáticas: home, 5 páginas de serviço (banho e tosa, pet shop, aquarismo, aves e papagaios, agropecuária), sobre, contato, blog com 6 artigos, privacidade e 404.
 
-Visual editorial: fontes Archivo (largura variável) e IBM Plex Mono, paleta preto-oliva, dourado e creme.
+Visual: cantos arredondados, vidro e detalhes dourados; fontes Playfair Display (títulos) e Plus Jakarta Sans (texto). Para testar outra fonte, troque os imports e as variáveis --font-display / --font-sans em src/styles/global.css.
 
 Feito em **Astro 7**: cada página é gerada como HTML pronto, com o conteúdo e o schema já dentro do arquivo. Isso é o melhor cenário para o Google e para as IAs (ChatGPT, Claude, Perplexity), que leem o HTML sem executar JavaScript.
 

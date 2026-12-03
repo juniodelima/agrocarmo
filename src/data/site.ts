@@ -108,8 +108,8 @@ export const SERVICOS: Servico[] = [
     titulo: "Agropecuária",
     curto: "Rações para animais de criação, jardinagem, mangueiras e ferramentas.",
     icone: "sprout",
-    imagem: "fachada-agrocarmo-ceilandia-norte",
-    alt: "Fachada da AgroCarmo Agropecuária e Pet em Ceilândia Norte",
+    imagem: "racoes-pet-shop-ceilandia",
+    alt: "Corredor de rações na AgroCarmo em Ceilândia Norte",
   },
 ];
 

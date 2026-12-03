@@ -1,0 +1,13 @@
+---
+import { SITE } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+<div>
+  <h2 class="split" data-split style="font-size:clamp(1.8rem,3.4vw,2.8rem)">{title}</h2>
+  <p class="lead reveal">{text}</p>
+  <ul class="area-list reveal">
+    {SITE.areaAtendida.map((a) => <li><Icon name="pin" /> {a}</li>)}
+  </ul>
+</div>

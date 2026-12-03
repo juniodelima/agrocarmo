@@ -5,15 +5,16 @@ interface Props { post: any; featured?: boolean; i?: number }
 const { post, featured = false, i = 0 } = Astro.props;
 const d = post.data;
 const cat = CATEGORIAS[d.category as keyof typeof CATEGORIAS];
-const data = d.publishedAt.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+const data = d.publishedAt.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 ---
-<article class={`bc rv ${featured ? "bc--feat" : ""}`} style={`--d:${(i % 3) * 0.06}s`}>
-  <a href={`/blog/${post.id}/`} class="bc__link">
-    <div class="fig__img bc__img"><Img name={d.cover} alt={d.coverAlt} sizes={featured ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 720px) 100vw, 33vw"} /></div>
-    <div class="bc__body">
-      <p class="bc__meta mono"><span>{cat}</span><time datetime={d.publishedAt.toISOString()}>{data}</time></p>
+<article class={`bcard reveal ${featured ? "bcard--feat" : ""}`} style={`--d:${(i % 3) * 0.08}s`}>
+  <a href={`/blog/${post.id}/`} class="bcard__link">
+    <div class="bcard__img"><Img name={d.cover} alt={d.coverAlt} sizes={featured ? "(max-width: 900px) 100vw, 66vw" : "(max-width: 720px) 100vw, 33vw"} /></div>
+    <div class="bcard__body">
+      <p class="bcard__meta"><span class="bcard__cat">{cat}</span><time datetime={d.publishedAt.toISOString()}>{data}</time></p>
       <h3>{d.title}</h3>
-      {featured && <p class="bc__desc">{d.description}</p>}
+      <p class="bcard__desc">{d.description}</p>
+      <span class="link-arrow">Ler artigo <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </div>
   </a>
 </article>

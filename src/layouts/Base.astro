@@ -43,7 +43,7 @@ const graph = {
   "@context": "https://schema.org",
   "@graph": [businessSchema(), websiteSchema(), ...schema],
 };
-const V = "20261203b";
+const V = "20261203c";
 ---
 <!doctype html>
 <html lang="pt-BR" class="no-js">
@@ -92,6 +92,7 @@ const V = "20261203b";
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <Header />
     <main id="conteudo">
       <slot />

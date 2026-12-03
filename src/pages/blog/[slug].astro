@@ -5,9 +5,8 @@ import Img from "../../components/Img.astro";
 import Icon from "../../components/Icon.astro";
 import BlogCard from "../../components/BlogCard.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import SecHead from "../../components/SecHead.astro";
-import imgs from "../../data/imagens.json";
 import { CATEGORIAS, tempoLeitura } from "../../data/blog";
+import imgs from "../../data/imagens.json";
 import { SITE, waLink } from "../../data/site";
 import { breadcrumbSchema, faqSchema, BIZ_ID } from "../../lib/schema";
 
@@ -48,79 +47,70 @@ const schema: object[] = [breadcrumbSchema(crumbs), article];
 if (d.faq.length) schema.push(faqSchema(d.faq));
 ---
 <Base title={d.seoTitle ?? `${d.title} | AgroCarmo`} description={d.description} image={`/images/${d.cover}.webp`} imageAlt={d.coverAlt} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt} schema={schema} preload={`/images/${d.cover}${hasSmall ? "-480" : ""}.webp`}>
-  <header class="post-hero">
-    <div class="wrap">
-      <div class="phero__bar">
-        <ol class="crumbs">
-          <li><a href="/">Início</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><span aria-current="page">{CATEGORIAS[d.category]}</span></li>
-        </ol>
-        <span class="mono phero__loc">{leitura} min de leitura</span>
+  <section class="post-hero grain">
+    <div class="post-wrap" style="position:relative;z-index:2">
+      <ol class="crumbs reveal">
+        <li><a href="/">Início</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><span aria-current="page">{CATEGORIAS[d.category]}</span></li>
+      </ol>
+      <h1 class="split" data-split data-split-now>{d.title}</h1>
+      <p class="lead reveal" style="--d:.3s">{d.description}</p>
+      <div class="post-meta reveal" style="--d:.4s">
+        <span class="bcard__cat">{CATEGORIAS[d.category]}</span>
+        <time datetime={d.publishedAt.toISOString()}>{dataFmt}</time>
+        <span>{leitura} min de leitura</span>
+        <span>Por Equipe AgroCarmo</span>
       </div>
-      <div class="post-hero__grid">
-        <div>
-          <h1 class="split" data-split data-split-now>{d.title}</h1>
-          <p class="lede rv" style="--d:.3s">{d.description}</p>
-        </div>
-        <dl class="post-meta rv" style="--d:.4s">
-          <div><dt class="mono">Categoria</dt><dd>{CATEGORIAS[d.category]}</dd></div>
-          <div><dt class="mono">Publicado</dt><dd><time datetime={d.publishedAt.toISOString()}>{dataFmt}</time></dd></div>
-          <div><dt class="mono">Por</dt><dd>Equipe AgroCarmo</dd></div>
-        </dl>
-      </div>
-      <figure class={`fig post-cover ${hasSmall ? "" : "post-cover--small"}`}>
-        <div class="fig__img rv-img" data-rv-now><div><Img name={d.cover} alt={d.coverAlt} eager sizes="(max-width: 1320px) 100vw, 1320px" /></div></div>
-        <figcaption><span>{d.coverAlt}</span></figcaption>
-      </figure>
+      <div class={`post-cover reveal-scale ${hasSmall ? "" : "post-cover--small"}`} style="--d:.2s"><Img name={d.cover} alt={d.coverAlt} eager sizes="(max-width: 1200px) 100vw, 1140px" /></div>
     </div>
-  </header>
+  </section>
 
-  <div class="wrap sec sec--tight">
+  <div class="post-wrap section" style="padding-top:clamp(40px,6vw,70px)">
     <div class="post-grid">
       <article class="post-body">
         {toc.length >= 3 && (
-          <details class="toc-mobile">
-            <summary class="mono">Conteúdo do artigo</summary>
+          <details class="toc-mobile glass">
+            <summary>Conteúdo do artigo</summary>
             <ol>{toc.filter((t) => t.depth === 2).map((t) => <li><a href={`#${t.slug}`}>{t.text}</a></li>)}</ol>
           </details>
         )}
         <div class="prose"><Content /></div>
 
         {d.faq.length > 0 && (
-          <div class="prose post-faq">
+          <div class="prose" style="margin-top:2.4em">
             <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
             {d.faq.map((f) => (<><h3>{f.p}</h3><p>{f.r}</p></>))}
           </div>
         )}
 
         <div class="share">
-          <span class="mono">Compartilhe</span>
+          <span>Compartilhe:</span>
           <a href={`https://wa.me/?text=${encodeURIComponent(d.title + " " + url)}`} target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><Icon name="whatsapp" /></a>
           <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><Icon name="share" /></a>
           <button data-copy-link aria-label="Copiar link do artigo"><Icon name="link" /></button>
         </div>
 
-        <div class="author-box">
+        <div class="author-box glass">
           <img src="/images/emblema-agrocarmo.webp" alt="" width="341" height="360" loading="lazy" />
-          <p><strong>Equipe AgroCarmo</strong><br />Pet shop e agropecuária em Ceilândia Norte, Brasília-DF. Cuidamos de cães, gatos, peixes, aves e animais de criação todos os dias e compartilhamos aqui o que aprendemos no balcão.</p>
+          <p><strong>Equipe AgroCarmo</strong><br />Pet shop e agropecuária em Ceilândia Norte, Brasília-DF. Cuidamos de cães, gatos, peixes, aves e criações todos os dias e compartilhamos aqui o que aprendemos no dia a dia.</p>
         </div>
       </article>
 
-      <aside class="toc" aria-label="Índice do artigo">
-        <p class="mono">Neste artigo</p>
+      <aside class="toc glass" aria-label="Índice do artigo">
+        <p>Neste artigo</p>
         <ol>{toc.map((t) => <li><a href={`#${t.slug}`} class={`depth-${t.depth}`}>{t.text}</a></li>)}</ol>
-        <a class="btn btn-wa toc__btn" href={waLink(`Olá! Li o artigo "${d.title}" no site da AgroCarmo e queria tirar uma dúvida.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Tirar dúvida</a>
+        <a class="btn btn-wa" style="width:100%;margin-top:22px;min-height:46px;font-size:.9rem" href={waLink(`Olá! Li o artigo "${d.title}" no site da AgroCarmo e queria tirar uma dúvida.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Tirar dúvida</a>
       </aside>
     </div>
   </div>
 
-  <CtaBand title="Quer ajuda com o seu pet?" text="A equipe da AgroCarmo tira suas dúvidas pelo WhatsApp e agenda banho e tosa." msg={`Olá! Li o artigo "${d.title}" e queria falar com a AgroCarmo.`} />
+  <CtaBand title="Quer ajuda com o" accent="seu pet?" text="A equipe da AgroCarmo tira suas dúvidas pelo WhatsApp e agenda banho e tosa." msg={`Olá! Li o artigo "${d.title}" e queria falar com a AgroCarmo.`} />
 
-  <section class="sec ink2">
-    <div class="wrap">
-      <SecHead num="+" label="Continue lendo">Artigos <span class="accent">relacionados.</span></SecHead>
-      <div class="bgrid">{related.map((p, i) => <BlogCard post={p} i={i} />)}</div>
+  <section class="section section--ink2">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow reveal">Continue lendo</p><h2 class="split" data-split>Artigos <em class="serif-i gold-text">relacionados</em></h2></div>
+      <div class="grid-3">{related.map((p, i) => <BlogCard post={p} i={i} />)}</div>
     </div>
   </section>
 </Base>
