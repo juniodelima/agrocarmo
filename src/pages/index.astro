@@ -74,6 +74,10 @@ const difs = [
         <div class="hero__ring"></div>
         <div class="hero__card hero__card--facade" data-parallax="-0.05">
           <Img name="fachada-agrocarmo-ceilandia-norte" alt="Fachada da loja AgroCarmo Agropecuária e Pet em Ceilândia Norte, Brasília-DF" eager sizes="(max-width: 900px) 80vw, 500px" />
+          <div class="hero__chip hero__chip--in glass">
+            <span class="dot-live"></span>
+            <span><strong data-open-status data-hours={JSON.stringify(SITE.horarios)}>Atendimento hoje</strong><small>EQNP 11/7, Ceilândia Norte</small></span>
+          </div>
         </div>
         <div class="hero__badge" aria-hidden="true">
           <svg viewBox="0 0 200 200">
@@ -81,10 +85,6 @@ const difs = [
             <text><textPath href="#circ">BANHO • TOSA • AQUARISMO • AGRO • PET • </textPath></text>
           </svg>
           <img src="/images/emblema-agrocarmo.webp" alt="" width="341" height="360" />
-        </div>
-        <div class="hero__chip hero__chip--bottom glass" data-parallax="0.12">
-          <span class="dot-live"></span>
-          <span><strong data-open-status data-hours={JSON.stringify(SITE.horarios)}>Atendimento hoje</strong><small>EQNP 11/7, Ceilândia Norte</small></span>
         </div>
       </div>
     </div>
