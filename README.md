@@ -45,7 +45,7 @@ python -I scripts/processar_imagens.py "C:/caminho/das/fotos"
 3. Depois de publicar: Google Search Console → enviar `https://agrocarmo.com.br/sitemap-index.xml`.
 
 ## Pendências (confirmar com a AgroCarmo)
-- [ ] **Domínio definitivo** (usado `agrocarmo.com.br` como provisório)
+- [ ] **Domínio definitivo** (no ar em `www.agrocarmo.com.br`, na Vercel; o sem www redireciona)
 - [x] Horário confirmado: segunda a sábado 8h às 20h, domingo fechado
 - [ ] **Formas de pagamento** (FAQ e schema dizem Pix, dinheiro, débito e crédito)
 - [ ] **E-mail** de contato (opcional; vazio não aparece)

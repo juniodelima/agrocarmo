@@ -9,7 +9,7 @@ export const SITE = {
   nomeCompleto: "AgroCarmo Agropecuária e Pet",
   slogan: "Agropecuária e Pet",
   // CONFIRMAR: domínio definitivo. Trocar aqui E no astro.config.mjs (campo site).
-  url: "https://agrocarmo.com.br",
+  url: "https://www.agrocarmo.com.br",
   whatsapp: "5561999655654",
   telefoneExibicao: "(61) 99965-5654",
   telefoneSchema: "+55-61-99965-5654",

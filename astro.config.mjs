@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 
 // CONFIRMAR: domínio definitivo (o mesmo de src/data/site.ts)
 export default defineConfig({
-  site: "https://agrocarmo.com.br",
+  site: "https://www.agrocarmo.com.br",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "auto" },
   compressHTML: true,
