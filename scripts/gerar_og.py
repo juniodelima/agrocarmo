@@ -41,8 +41,8 @@ d.text((60, 166), "CEILÂNDIA NORTE · BRASÍLIA-DF", font=mono, fill=GOLD)
 y = 222
 for txt, col in [("Pet shop e", CREAM), ("agropecuária", CREAM), ("em Ceilândia", GOLD)]:
     d.text((58, y), txt, font=big, fill=col); y += 64
-d.text((60, 432), "Cães, gatos, peixes, papagaios e mais.", font=sub, fill=(205, 200, 188))
-d.text((60, 466), "Banho e tosa · Aquarismo · Rações · Agro", font=sub, fill=(205, 200, 188))
+d.text((60, 432), "Cães, gatos, papagaios, peixes e muito mais.", font=sub, fill=(205, 200, 188))
+d.text((60, 466), "Banho e tosa · Aquarismo · Pesca · Agro", font=sub, fill=(205, 200, 188))
 
 d.rectangle([60, 530, 330, 582], fill=(37, 211, 102))
 d.text((84, 543), "(61) 99965-5654", font=font("arialbd.ttf", 24), fill=(6, 33, 15))

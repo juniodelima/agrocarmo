@@ -52,6 +52,7 @@ export const NAV = [
   { href: "/aquarismo/", label: "Aquarismo" },
   { href: "/aves-e-papagaios/", label: "Aves" },
   { href: "/agropecuaria/", label: "Agropecuária" },
+  { href: "/pesca/", label: "Pesca" },
   { href: "/blog/", label: "Blog" },
   { href: "/contato/", label: "Contato" },
 ];
@@ -100,7 +101,8 @@ export const SERVICOS: Servico[] = [
     titulo: "Aves e Papagaios",
     curto: "Rações, sementes e acessórios para papagaios, calopsitas, periquitos e pássaros.",
     icone: "bird",
-    alt: "Produtos para papagaios e pássaros na AgroCarmo",
+    imagem: "periquitos-aves-agrocarmo-ceilandia",
+    alt: "Dois periquitos verdes no poleiro na AgroCarmo, Ceilândia Norte",
   },
   {
     slug: "agropecuaria",
@@ -110,6 +112,14 @@ export const SERVICOS: Servico[] = [
     icone: "sprout",
     imagem: "racoes-pet-shop-ceilandia",
     alt: "Corredor de rações na AgroCarmo em Ceilândia Norte",
+  },
+  {
+    slug: "pesca",
+    href: "/pesca/",
+    titulo: "Pesca",
+    curto: "Linhas, anzóis, chumbadas, boias, iscas e acessórios para pescaria em rio, lago e pesqueiro.",
+    icone: "hook",
+    alt: "Artigos de pesca na AgroCarmo em Ceilândia Norte",
   },
 ];
 
@@ -129,6 +139,10 @@ export const FAQ_GERAL = [
   {
     p: "Vocês vendem produtos para papagaios e pássaros?",
     r: "Sim. Trabalhamos com rações, misturas de sementes e acessórios para papagaios, calopsitas, periquitos, canários e outras aves.",
+  },
+  {
+    p: "A AgroCarmo vende artigos de pesca?",
+    r: "Sim. Temos linhas, anzóis, chumbadas, boias, iscas e acessórios para pescaria. Consulte pelo WhatsApp os modelos disponíveis antes de vir.",
   },
   {
     p: "Quais formas de pagamento vocês aceitam?",

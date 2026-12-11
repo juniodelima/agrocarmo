@@ -12,6 +12,7 @@ import BlogCard from "../components/BlogCard.astro";
 import { SERVICOS, SITE, waLink, FAQ_GERAL, ANIMAIS } from "../data/site";
 import { faqSchema } from "../lib/schema";
 
+const pesca = ["Linhas", "Anzóis", "Chumbadas", "Boias", "Iscas", "Acessórios"];
 const posts = (await getCollection("blog")).sort((a, b) => +b.data.publishedAt - +a.data.publishedAt).slice(0, 3);
 const marquee = ["Banho e Tosa", "Aquarismo", "Peixes Ornamentais", "Rações Premium", "Papagaios e Pássaros", "Acessórios Pet", "Agropecuária", "Jardinagem"];
 const aquarismo = [
@@ -108,7 +109,7 @@ const difs = [
       <div class="section-head">
         <p class="eyebrow reveal">Nossos serviços</p>
         <h2 class="split" data-split>Tudo para os seus bichos, <em class="serif-i gold-text">do sofá ao pasto</em></h2>
-        <p class="lead reveal" style="--d:.2s">Do banho cheiroso ao aquário e à semente do papagaio: cinco frentes de cuidado num endereço só, aqui em Ceilândia Norte.</p>
+        <p class="lead reveal" style="--d:.2s">Do banho cheiroso ao aquário, da semente do papagaio ao anzol da pescaria: tudo num endereço só, aqui em Ceilândia Norte.</p>
       </div>
       <div class="bento" data-swipe>
         {SERVICOS.map((s, i) => (
@@ -149,6 +150,28 @@ const difs = [
         <div class="btn-row reveal">
           <a class="btn btn-gold" href="/aquarismo/" data-magnetic>Conhecer o aquarismo <Icon name="arrow" /></a>
           <a class="btn btn-ghost" href={waLink("Olá! Gostaria de informações sobre peixes e aquários na AgroCarmo.")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Consultar peixes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PESCA ================= -->
+  <section class="section section--tight pesca-sec" id="pesca">
+    <div class="container">
+      <div class="pesca reveal-scale">
+        <div class="pesca__art" aria-hidden="true">
+          <span class="pesca__ripple"></span><span class="pesca__ripple"></span><span class="pesca__ripple"></span>
+          <Icon name="hook" />
+        </div>
+        <div class="pesca__txt">
+          <p class="eyebrow">Pesca</p>
+          <h2 class="split" data-split>Pescaria boa começa <em class="serif-i gold-text">no balcão certo</em></h2>
+          <p class="lead">Linhas, anzóis, chumbadas, boias, iscas e acessórios para quem pesca em rio, lago ou pesqueiro. Passe aqui antes de sair para pescar.</p>
+          <ul class="pesca__chips">{pesca.map((t) => <li>{t}</li>)}</ul>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="/pesca/" data-magnetic>Ver artigos de pesca <Icon name="arrow" /></a>
+            <a class="btn btn-ghost" href={waLink("Olá! Gostaria de saber quais artigos de pesca vocês têm na AgroCarmo.")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Consultar itens</a>
+          </div>
         </div>
       </div>
     </div>

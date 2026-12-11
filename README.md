@@ -69,3 +69,4 @@ O Google dá cerca de **52% do peso local ao Perfil da Empresa no Google (Google
 2. Pedir avaliações a todo cliente satisfeito (o botão "Avaliar no Google" do site ajuda) e responder todas.
 3. Manter nome, endereço e telefone **exatamente iguais** no Google, Instagram, Facebook e site.
 4. Publicar 2 artigos por mês no blog.
+- [ ] Fotos da prateleira de pesca (a página /pesca/ está sem foto) e confirmar se vende vara, molinete e carretilha

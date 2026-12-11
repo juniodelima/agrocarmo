@@ -1,0 +1,93 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import OtherServices from "../components/OtherServices.astro";
+import { SITE, waLink } from "../data/site";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../lib/schema";
+
+const crumbs = [{ name: "Início", href: "/" }, { name: "Pesca", href: "/pesca/" }];
+const msg = "Olá! Gostaria de saber quais artigos de pesca vocês têm na AgroCarmo.";
+const tipos = ["Pesqueiro", "Rio", "Lago", "Represa"];
+const cats = [
+  { i: "hook", t: "Anzóis", d: "Vários tamanhos e modelos para tilápia, tambaqui, pacu, traíra e outras espécies." },
+  { i: "tool", t: "Linhas de pesca", d: "Linhas em diferentes espessuras para pescaria leve ou peixe grande." },
+  { i: "drop", t: "Chumbadas e boias", d: "Para acertar a profundidade e perceber cada beliscada." },
+  { i: "fish", t: "Iscas", d: "Iscas e massas para atrair o peixe certo no pesqueiro ou no rio." },
+  { i: "wheat", t: "Milho e ceva", d: "Milho, quirera e outros grãos da agropecuária para cevar o ponto de pesca." },
+  { i: "sparkle", t: "Acessórios", d: "Snaps, giradores, alicates e outros itens que não podem faltar na caixa." },
+];
+const kit = [
+  { t: "Anzóis de reserva", d: "Leve mais de um tamanho. Anzol perdido em enrosco é parte da pescaria." },
+  { t: "Linha compatível", d: "Linha grossa demais espanta o peixe, fina demais arrebenta. Pergunte no balcão." },
+  { t: "Chumbada e boia", d: "A combinação certa depende da correnteza e da profundidade do ponto." },
+  { t: "Isca do dia", d: "Massa, milho ou isca artificial: cada peixe tem a sua preferida." },
+];
+const faq = [
+  { p: "Onde comprar artigos de pesca em Ceilândia?", r: `Na AgroCarmo, em ${SITE.endereco.linha1}, Ceilândia Norte. Temos anzóis, linhas, chumbadas, boias, iscas e acessórios para pescaria. Confirme os modelos disponíveis pelo WhatsApp antes de vir.` },
+  { p: "Vocês vendem vara e molinete?", r: "A disponibilidade de varas, molinetes e carretilhas muda com a reposição. Consulte pelo WhatsApp os modelos que temos no momento." },
+  { p: "O que levar para pescar em pesqueiro?", r: "O básico é anzóis de alguns tamanhos, linha adequada ao peixe, chumbada, boia, isca ou massa e um alicate. Diga a espécie e o pesqueiro no balcão que ajudamos a montar o kit." },
+  { p: "Vocês vendem milho para ceva?", r: "Sim. Como também somos agropecuária, temos milho, quirera e outros grãos que muitos pescadores usam para cevar o ponto de pesca." },
+];
+---
+<Base
+  title="Loja de Pesca em Ceilândia: Anzol, Linha e Isca | AgroCarmo"
+  description="Artigos de pesca em Ceilândia Norte: anzóis, linhas, chumbadas, boias, iscas, milho para ceva e acessórios para pesqueiro, rio e lago."
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: "Artigos de pesca em Ceilândia", serviceType: "Venda de artigos e acessórios de pesca", description: "Anzóis, linhas, chumbadas, boias, iscas, milho para ceva e acessórios de pescaria para pesqueiro, rio e lago em Ceilândia Norte, Brasília-DF.", href: "/pesca/" }),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero crumbs={crumbs} eyebrow="Pesca · Ceilândia Norte" title="Artigos de pesca" titleAccent="em Ceilândia" lead="Anzóis, linhas, chumbadas, boias, iscas e acessórios para a sua pescaria. Passe na AgroCarmo antes de ir para o pesqueiro, o rio ou o lago.">
+    <ul class="birds-list">{tipos.map((a) => <li>{a}</li>)}</ul>
+    <div class="btn-row">
+      <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Consultar itens</a>
+      <a class="btn btn-ghost" href={SITE.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Localização</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">Na prateleira</p>
+        <h2 class="split" data-split>Tudo para a caixa <em class="serif-i gold-text">do pescador</em></h2>
+        <p class="lead reveal">Modelos e marcas mudam com a reposição. Antes de vir, confirme pelo WhatsApp o que você precisa.</p>
+      </div>
+      <div class="feature-grid">
+        {cats.map((f, i) => (
+          <div class="card feature spot reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="ico-badge"><Icon name={f.i} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow reveal">Dica do balcão</p>
+        <h2 class="split" data-split>O kit básico para <em class="serif-i gold-text">não voltar de mãos vazias</em></h2>
+        <p class="lead reveal">Vai pescar em pesqueiro ou no rio? Confira se esses itens estão na sua caixa antes de sair de casa.</p>
+      </div>
+      <div class="feature-grid">
+        {kit.map((k, i) => (
+          <div class="card feature reveal" style={`--d:${i * 0.08}s`}>
+            <span class="ico-badge"><Icon name="check" /></span>
+            <h3>{k.t}</h3>
+            <p>{k.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Dúvidas sobre pesca" />
+  <CtaBand title="Vai pescar" accent="no fim de semana?" text="Diga pelo WhatsApp qual peixe e onde vai pescar. A gente separa os itens para você buscar." msg={msg} button="Consultar no WhatsApp" />
+  <OtherServices current="pesca" />
+</Base>

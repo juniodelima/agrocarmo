@@ -33,8 +33,9 @@ const faq = [
     serviceSchema({ name: "Produtos para aves e papagaios em Ceilândia", serviceType: "Venda de rações e acessórios para aves", description: "Rações extrusadas, misturas de sementes, petiscos, comedouros, poleiros e acessórios para papagaios, calopsitas, periquitos e canários em Ceilândia Norte, Brasília-DF.", href: "/aves-e-papagaios/" }),
     faqSchema(faq),
   ]}
+  preload="/images/periquitos-aves-agrocarmo-ceilandia.webp"
 >
-  <PageHero crumbs={crumbs} eyebrow="Aves e papagaios · Ceilândia Norte" title="Tudo para o seu" titleAccent="papagaio e seus pássaros" lead="Rações, misturas de sementes, petiscos e acessórios para papagaios, calopsitas, periquitos, canários e outras aves.">
+  <PageHero crumbs={crumbs} eyebrow="Aves e papagaios · Ceilândia Norte" title="Tudo para o seu" titleAccent="papagaio e seus pássaros" lead="Rações, misturas de sementes, petiscos e acessórios para papagaios, calopsitas, periquitos, canários e outras aves." image="periquitos-aves-agrocarmo-ceilandia" imageAlt="Dois periquitos verdes no poleiro na AgroCarmo, Ceilândia Norte">
     <ul class="birds-list">{aves.map((a) => <li>{a}</li>)}</ul>
     <div class="btn-row">
       <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" /> Consultar produtos</a>
@@ -57,6 +58,25 @@ const faq = [
             <p>{f.d}</p>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section aves-sec">
+    <div class="container split-media rev">
+      <div class="aqua__video reveal-scale">
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="none" poster="/video/aves-poster.jpg" width="400" height="718" aria-label="Periquitos verdes no poleiro na AgroCarmo"><source src="/video/aves-agrocarmo.mp4" type="video/mp4" /></video>
+          <span class="video-card__tag glass">Periquitos na AgroCarmo</span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Ave feliz canta mais</p>
+        <h2 class="split" data-split>Cuidado de verdade <em class="serif-i gold-text">para quem tem penas</em></h2>
+        <p class="lead reveal">Periquito, calopsita, canário ou papagaio: cada ave precisa da alimentação certa, de um poleiro firme e de distração para o bico. No balcão a gente ajuda a escolher a ração, a mistura de sementes e os acessórios para a sua espécie.</p>
+        <div class="btn-row reveal" style="margin-top:28px">
+          <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Perguntar no WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>

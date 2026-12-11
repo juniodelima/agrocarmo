@@ -1,6 +1,6 @@
 # AgroCarmo Agropecuária e Pet
 
-> Pet shop e agropecuária em Ceilândia Norte, Brasília-DF, com banho e tosa, aquarismo, rações e produtos para cães, gatos, peixes, papagaios, pássaros, cavalos e animais de criação.
+> Pet shop e agropecuária em Ceilândia Norte, Brasília-DF, com banho e tosa, aquarismo, rações e produtos para cães, gatos, peixes, papagaios, pássaros, cavalos e animais de criação. Também vende artigos de pesca.
 
 A AgroCarmo fica na EQNP 11/7, Quadra P Norte, Bloco G, Loja 6, Ceilândia Norte, Brasília-DF, CEP 72240-547. Atende Ceilândia, P Norte, P Sul, Setor O, Expansão do Setor O, Taguatinga e região. Atendimento e agendamento pelo WhatsApp (61) 99965-5654.
 
@@ -9,6 +9,7 @@ A AgroCarmo fica na EQNP 11/7, Quadra P Norte, Bloco G, Loja 6, Ceilândia Norte
 - [Pet shop em Ceilândia](https://agrocarmo.com.br/pet-shop/): rações para cães e gatos, petiscos, caminhas, roupinhas, coleiras, higiene, antipulgas e vermífugos
 - [Aquarismo em Ceilândia](https://agrocarmo.com.br/aquarismo/): peixes ornamentais, rações premium, filtros, bombas, plantas, decorações e produtos de manutenção
 - [Aves e papagaios](https://agrocarmo.com.br/aves-e-papagaios/): rações, sementes e acessórios para papagaios, calopsitas, periquitos e canários
+- [Pesca](https://agrocarmo.com.br/pesca/): anzóis, linhas, chumbadas, boias, iscas, milho para ceva e acessórios de pescaria
 - [Agropecuária em Ceilândia](https://agrocarmo.com.br/agropecuaria/): rações para cavalos e animais de criação, jardinagem, mangueiras e ferramentas
 
 ## Diferenciais
